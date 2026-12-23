@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ripano Gusman — Superintendent Mine Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e3a5f;
+      --primary-light: #e8eef5;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav.nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      align-items: center;
+    }
+
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav.nav-links a:hover { color: var(--primary); }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-print:hover { opacity: 0.92; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-bio {
+      color: var(--muted);
+      max-width: 840px;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-item a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-item a:hover { text-decoration: underline; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { transform: translateY(-1px); background: #162c48; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    section { margin-bottom: 2.5rem; }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-role { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .job-company { font-weight: 600; color: var(--primary); }
+
+    .job-period {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .job-meta {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    ul.job-list {
+      padding-left: 1.2rem;
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    ul.job-list li { margin-bottom: 0.45rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .software-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.75rem;
+    }
+
+    .software-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .software-item strong {
+      color: var(--primary);
+      font-size: 0.92rem;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .software-item span { font-size: 0.83rem; color: var(--muted); }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .cert-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cert-title { font-weight: 700; font-size: 0.93rem; color: var(--text); margin-bottom: 0.2rem; }
+    .cert-issuer { font-size: 0.83rem; color: var(--muted); }
+
+    .cert-year {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      max-width: 420px;
+    }
+
+    .ref-company {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .ref-name { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .ref-role { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .ref-phone { font-size: 0.88rem; font-weight: 600; color: var(--primary); text-decoration: none; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 2rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      header.navbar, .hero-actions, .btn-print { display: none !important; }
+      body { background: #ffffff; }
+      .card, .hero, .stat-card, .cert-item, .ref-card { box-shadow: none; break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 1.5rem; }
+      nav.nav-links { gap: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">Ripano Gusman</a>
+      <nav class="nav-links">
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#sertifikasi">Sertifikasi</a>
+        <a href="#referensi">Referensi</a>
+        <a href="./index.html">Versi Produksi</a>
+        <button class="btn-print" onclick="window.print()">Cetak / PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <span class="badge">Mine Planning • Geoteknik • RKAB & FS • QA/QC</span>
+      <h1>Ripano Gusman</h1>
+      <div class="hero-subtitle">Superintendent Mine Engineering</div>
+      <p class="hero-bio">
+        Superintendent Mine Engineering dengan pengalaman 10 tahun di industri pertambangan terbuka (<em>open-pit mining</em>) nikel (9 tahun) dan batubara (1 tahun). Berpengalaman memimpin tim Mine Planning, Exploration & Drilling, Geotechnical, Grade Control, Quality Control, dan MCC dalam mendukung operasional tambang. Memiliki kompetensi POM serta berperan penting dalam penyusunan RKAB, FS, kajian teknis, evaluasi produksi, pengendalian cadangan, implementasi dan audit SMKP, serta penerapan kaidah GMP sesuai Kepmen ESDM No. 1827.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-item"><strong>Domisili:</strong> Sleman, Yogyakarta</div>
+        <div class="contact-item"><strong>Email:</strong> <a href="mailto:ripanogusman@gmail.com">ripanogusman@gmail.com</a></div>
+        <div class="contact-item"><strong>WhatsApp:</strong> <a href="https://wa.me/6282271244421" target="_blank" rel="noopener">0822-7124-4421</a></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://wa.me/6282271244421" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+        <a class="btn-outline" href="mailto:ripanogusman@gmail.com">Kirim Email</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value">10 Tahun</div>
+        <div class="stat-label">Open-Pit Mining (9 Nikel, 1 Batubara)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">7 Tim Teknis</div>
+        <div class="stat-label">Mine Plan, Survey, Geo, QC & MCC</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">RKAB & FS</div>
+        <div class="stat-label">Dokumen Teknis & Kajian Geotek</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">BNSP POM</div>
+        <div class="stat-label">Kompetensi Aktif 2025–2030</div>
+      </div>
+    </div>
+
+    <section id="pengalaman">
+      <h2 class="section-title">Pengalaman Kerja</h2>
+
+      <article class="card">
+        <div class="job-header">
+          <div>
+            <div class="job-role">Superintendent Mine Engineering</div>
+            <div class="job-company">PT Waja Inti Lestari</div>
+          </div>
+          <span class="job-period">07/2023 – Sekarang</span>
+        </div>
+        <div class="job-meta">Sultra</div>
+        <ul class="job-list">
+          <li>Memimpin tim Mine Plan, Survey, Exploration & Drilling, Geotechnical, Grade Control, Quality Control, dan MCC.</li>
+          <li>Mengoordinasikan penyusunan serta evaluasi desain pit, disposal, hauling road, stockpile, sump, dan infrastruktur tambang berdasarkan RKAB, Feasibility Study (FS), Kajian Teknis, serta penerapan kaidah Good Mining Practice (GMP).</li>
+          <li>Mengoordinasikan kegiatan pengeboran, Grade Control, dan Quality Control agar berjalan sesuai SOP di setiap kegiatan.</li>
+          <li>Memimpin penyusunan dan revisi dokumen teknis pertambangan meliputi RKAB, FS, RR, kajian Geotek, dan kajian teknis lainnya sesuai ketentuan peraturan yang berlaku.</li>
+          <li>Memimpin koordinasi teknis serta menyelesaikan tindak lanjut kunjungan pengawasan instansi pemerintah di site, meliputi BINWAS ESDM, DLH, dan KLHK.</li>
+          <li>Rutin melakukan inspeksi lapangan untuk koordinasi teknis sekaligus memastikan penerapan Sistem Manajemen Keselamatan Pertambangan (SMKP), K3, pengelolaan lingkungan, serta manajemen risiko dalam seluruh kegiatan perencanaan dan operasional tambang.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="job-header">
+          <div>
+            <div class="job-role">Supervisor Mine Plan Engineering</div>
+            <div class="job-company">PT Bintang Mining Indonesia</div>
+          </div>
+          <span class="job-period">06/2021 – 07/2023</span>
+        </div>
+        <div class="job-meta">Sultra</div>
+        <ul class="job-list">
+          <li>Membuat peta rencana penambangan, target produksi, disposal, waste dump, fleet, hauling road, dan drainage tambang.</li>
+          <li>Menyusun review plan dan actual produksi mingguan.</li>
+          <li>Melakukan kontrol lapangan agar kegiatan penambangan berjalan sesuai dengan desain.</li>
+          <li>Membuat laporan daily, weekly, monthly, dan triwulan.</li>
+          <li>Mengoperasikan drone dan pengolahan 3D model.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="job-header">
+          <div>
+            <div class="job-role">Supervisor Quality Control</div>
+            <div class="job-company">PT Supreme Nikel Indonesia</div>
+          </div>
+          <span class="job-period">06/2020 – 06/2021</span>
+        </div>
+        <div class="job-meta">Haltim</div>
+        <ul class="job-list">
+          <li>Mengarahkan dan mengawasi tim QC baik dalam kegiatan penambangan, preparasi, laboratorium, monitoring cargo, hingga barging.</li>
+          <li>Koordinator Grade Control dalam kegiatan selective mining.</li>
+          <li>Membuat dan menjalankan SOP pengambilan sample pit, stockpile, dan tongkang.</li>
+          <li>Kontrol manajemen stockpile dan membuat plan barging.</li>
+          <li>Mengatur kegiatan preparasi, laboratorium, serta kalibrasi XRF.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="job-header">
+          <div>
+            <div class="job-role">Supervisor Mine Operation</div>
+            <div class="job-company">PT Geo Gea Mineralindo</div>
+          </div>
+          <span class="job-period">03/2018 – 06/2020</span>
+        </div>
+        <div class="job-meta">Sultra</div>
+        <ul class="job-list">
+          <li>Memimpin dan mengawasi pelaksanaan teknis operasional harian mencakup land clearing, overburden, ore getting, loading, dan hauling agar berjalan sesuai mine plan.</li>
+          <li>Mengatur dan memonitor distribusi alat berat (fleet management) serta mengoptimalkan cycle time dan MF.</li>
+          <li>Mengevaluasi progress pencapaian pengeboran mingguan dan bulanan.</li>
+          <li>Mengelola database dalam keperluan pelaporan estimasi SDC.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="job-header">
+          <div>
+            <div class="job-role">Geologist</div>
+            <div class="job-company">PT Adaro Jasabara Indonesia</div>
+          </div>
+          <span class="job-period">03/2017 – 03/2018</span>
+        </div>
+        <div class="job-meta">Kalsel</div>
+        <ul class="job-list">
+          <li>Mengatur dan memonitor seluruh kegiatan eksplorasi dan pengeboran.</li>
+          <li>Melakukan deskripsi batuan dan penanganan sample.</li>
+          <li>Menyusun dan mengelola database pengeboran.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="pendidikan">
+      <h2 class="section-title">Pendidikan</h2>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="cert-title">S1 Teknik Geologi</div>
+          <div class="cert-issuer">Sekolah Tinggi Teknologi Nasional Yogyakarta</div>
+          <span class="cert-year">2011 – 2017</span>
+        </div>
+        <div class="cert-item">
+          <div class="cert-title">SMA</div>
+          <div class="cert-issuer">SMA Negeri 1 Lubuklinggau</div>
+          <span class="cert-year">2008 – 2011</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="keahlian">
+      <h2 class="section-title">Keahlian</h2>
+
+      <div class="skills-grid">
+        <div class="card" style="margin-bottom:0;">
+          <strong>Technical</strong>
+          <div class="chip-wrap">
+            <span class="chip">Geological Modelling</span>
+            <span class="chip">Life of Mine (LoM)</span>
+            <span class="chip">Mine Plan & Design</span>
+            <span class="chip">Mine Scheduling</span>
+            <span class="chip">Production Forecast</span>
+            <span class="chip">Production Reconciliation</span>
+            <span class="chip">Feasibility Study (FS)</span>
+            <span class="chip">Pit Design & Optimization</span>
+            <span class="chip">Risk Management</span>
+            <span class="chip">SMKP</span>
+            <span class="chip">Geotechnical</span>
+            <span class="chip">Grade & Quality Control</span>
+            <span class="chip">RKAB</span>
+            <span class="chip">Stockpile Management</span>
+            <span class="chip">Barging & Shipment</span>
+            <span class="chip">XRF Niton / Epsilon 4 Calibration</span>
+            <span class="chip">Sample Preparation & Lab Management</span>
+            <span class="chip">Reporting</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <strong>Leadership</strong>
+          <div class="chip-wrap">
+            <span class="chip">Leadership</span>
+            <span class="chip">Team Management</span>
+            <span class="chip">Stakeholder Coordination</span>
+            <span class="chip">Group Decision</span>
+            <span class="chip">Communication</span>
+            <span class="chip">Problem Solving</span>
+            <span class="chip">Time Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Software & Instrument</strong>
+        <div class="software-grid">
+          <div class="software-item"><strong>ArcGIS / ArcMap</strong><span>Pembuatan peta lengkap.</span></div>
+          <div class="software-item"><strong>AutoCAD</strong><span>Edit file, layout, dan publish project.</span></div>
+          <div class="software-item"><strong>Surpac</strong><span>Database drillhole, estimasi SDC, desain pit.</span></div>
+          <div class="software-item"><strong>MineSched</strong><span>Scheduling tambang.</span></div>
+          <div class="software-item"><strong>Whittle</strong><span>Mining cost, recovery, optimisasi pit.</span></div>
+          <div class="software-item"><strong>Deswik</strong><span>Blok model, desain pit, MHR.</span></div>
+          <div class="software-item"><strong>Agisoft</strong><span>Pengolahan data drone, 3D model ortho.</span></div>
+          <div class="software-item"><strong>SketchUp</strong><span>Desain infrastruktur dan 3D render.</span></div>
+          <div class="software-item"><strong>Global Mapper</strong><span>Pendukung pembuatan peta ArcGIS.</span></div>
+          <div class="software-item"><strong>MS. Office</strong><span>Excel (formula), Word, dan PowerPoint.</span></div>
+          <div class="software-item"><strong>Epsilon 4</strong><span>XRF laboratory instrument.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sertifikasi">
+      <h2 class="section-title">Pelatihan & Sertifikasi</h2>
+      <div class="cert-grid">
+        <div class="cert-item"><div class="cert-title">POM (Pengawas Operasional Madya)</div><div class="cert-issuer">BNSP</div><span class="cert-year">2025 – 2030</span></div>
+        <div class="cert-item"><div class="cert-title">Sertifikat Ahli Muda Geoteknik</div><div class="cert-issuer">BNSP</div><span class="cert-year">2024 – 2029</span></div>
+        <div class="cert-item"><div class="cert-title">2 Day Geotechnical</div><div class="cert-issuer">Himpunan ATTI</div><span class="cert-year">24–25 April 2024</span></div>
+        <div class="cert-item"><div class="cert-title">Management Safety Rescue</div><div class="cert-issuer">Pelatihan</div><span class="cert-year">6 Juli 2024</span></div>
+        <div class="cert-item"><div class="cert-title">Konservasi Lahan Pascatambang</div><div class="cert-issuer">Pelatihan</div><span class="cert-year">29 Jan 2026</span></div>
+        <div class="cert-item"><div class="cert-title">Pelatihan Emergency Response Team</div><div class="cert-issuer">Pelatihan</div><span class="cert-year">21–23 Mei 2024</span></div>
+        <div class="cert-item"><div class="cert-title">POP (Pengawas Operasional Pertama)</div><div class="cert-issuer">BNSP</div><span class="cert-year">2021 – 2025</span></div>
+        <div class="cert-item"><div class="cert-title">Pelatihan Perencanaan Tambang Surpac</div><div class="cert-issuer">Pelatihan</div><span class="cert-year">6–8 Okt 2023</span></div>
+        <div class="cert-item"><div class="cert-title">Pelatihan Pemetaan Menggunakan Drone</div><div class="cert-issuer">Pelatihan</div><span class="cert-year">16–17 Juli 2021</span></div>
+        <div class="cert-item"><div class="cert-title">Pelatihan Sistem Management K3</div><div class="cert-issuer">Pelatihan</div><span class="cert-year">17 Nov 2019</span></div>
+      </div>
+    </section>
+
+    <section id="referensi">
+      <h2 class="section-title">Referensi</h2>
+      <div class="ref-card">
+        <div class="ref-company">PT Waja Inti Lestari</div>
+        <div class="ref-name">Syarif Wabula</div>
+        <div class="ref-role">Kepala Teknik Tambang</div>
+        <a class="ref-phone" href="tel:082262516482">0822-6251-6482</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Ripano Gusman • Portofolio Superintendent Mine Engineering
+  </footer>
+
+</body>
+</html>
