@@ -154,6 +154,33 @@
       background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent));
     }
 
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .avatar-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent));
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 17px;
+      background: var(--surface-soft);
+      display: block;
+    }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -164,23 +191,22 @@
       font-weight: 700;
       padding: 0.35rem 0.8rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.55rem;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.1;
       color: var(--brand);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.3rem;
     }
 
     .role-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 1rem;
     }
 
     .bio {
@@ -526,6 +552,7 @@
     }
 
     @media (max-width: 640px) {
+      .hero-header { flex-direction: column; align-items: flex-start; }
       .grid-2 { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: 1fr; }
       .hero-main { padding: 1.5rem; }
@@ -565,9 +592,21 @@
   <main id="top" class="wrap">
     <section class="hero">
       <div class="hero-main">
-        <span class="eyebrow">Open-Pit Mining • Nikel & Batubara • POM BNSP</span>
-        <h1>Ripano Gusman</h1>
-        <div class="role-title">Kepala Divisi Mine Engineering</div>
+        <div class="hero-header">
+          <div class="avatar-wrap">
+            <img
+              src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Gambar/Gemini_Generated_Image%20(1).png"
+              alt="Foto Profil Ripano Gusman"
+              onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/gambar/Gemini_Generated_Image%20(1).png';"
+            />
+          </div>
+          <div>
+            <span class="eyebrow">Open-Pit Mining • Nikel & Batubara • POM BNSP</span>
+            <h1>Ripano Gusman</h1>
+            <div class="role-title">Kepala Divisi Mine Engineering</div>
+          </div>
+        </div>
+
         <p class="bio">
           Kepala Divisi Mine Engineering dengan pengalaman 10 tahun di industri pertambangan terbuka (<em>open-pit mining</em>) nikel (9 tahun) dan batubara (1 tahun). Berpengalaman memimpin tim Mine Planning, Exploration & Drilling, Geotechnical, Grade Control, Quality Control, dan MCC dalam mendukung operasional tambang. Memiliki kompetensi POM serta berperan penting dalam penyusunan RKAB, FS, kajian teknis, evaluasi produksi, pengendalian cadangan, implementasi dan audit SMKP, serta penerapan kaidah GMP sesuai Kepmen ESDM No. 1827.
         </p>
@@ -595,7 +634,7 @@
             </li>
             <li>
               <span class="info-k">Fokus Utama</span>
-              <span class="info-v">Mine Plan, Geotek, RKAB/FS & QC</span>
+              <span class="info-v">Mine Plan, Geotech, Eksploration & Drilling, Survey, GC, QC & MCC</span>
             </li>
           </ul>
         </div>
@@ -605,15 +644,15 @@
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-num">10 Tahun</div>
-        <div class="kpi-txt">Open-Pit Mining (9 Nikel, 1 Batubara)</div>
+        <div class="kpi-txt">Open-Pit Mining (9 Tahun Nikel, 1 Tahun Batubara)</div>
       </div>
       <div class="kpi">
-        <div class="kpi-num">7 Divisi</div>
-        <div class="kpi-txt">Mine Plan, Survey, Geo, QC & MCC</div>
+        <div class="kpi-num">Pemahaman Divisi</div>
+        <div class="kpi-txt">Mine Plan, Mine Operation, Geotech, Eksploration & Drilling, Survey, GC, QC & MCC</div>
       </div>
       <div class="kpi">
-        <div class="kpi-num">RKAB & FS</div>
-        <div class="kpi-txt">Penyusunan, Revisi & Kajian Teknis</div>
+        <div class="kpi-num">Dokumen Teknis</div>
+        <div class="kpi-txt">Penyusunan, Revisi Dokumen RKAB, FS, RR, Kajian Teknis </div>
       </div>
       <div class="kpi">
         <div class="kpi-num">POM BNSP</div>
@@ -842,7 +881,7 @@
           <div class="ref-name">Syarif Wabula</div>
           <div class="ref-role">Kepala Teknik Tambang</div>
         </div>
-        <a class="btn-secondary" href="tel:082262516482">Hp. 0822-6251-6482</a>
+        <a class="btn-secondary" href="tel:082262516482">Hp. 082262516482</a>
       </div>
     </section>
   </main>
