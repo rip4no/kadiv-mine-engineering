@@ -316,9 +316,10 @@
 
     .sec-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.5rem 1rem;
       margin-bottom: 1.2rem;
     }
 
@@ -398,6 +399,111 @@
     }
 
     .exp-list li { margin-bottom: 0.42rem; }
+
+    /* Gallery / Documentation */
+    .gallery-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .gallery-banner strong { color: var(--brand); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(8, 126, 139, 0.42);
+      box-shadow: var(--shadow-md);
+    }
+
+    .media-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #e2e8f0;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .media-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .media-card:hover .media-thumb img { transform: scale(1.04); }
+
+    .media-tag {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      background: rgba(11, 57, 84, 0.88);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .media-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1;
+    }
+
+    .media-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.3;
+    }
+
+    .media-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .media-btn {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      background: none;
+      border: none;
+      color: var(--brand-2);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .media-btn:hover { text-decoration: underline; }
 
     /* Education */
     .grid-2 {
@@ -568,6 +674,66 @@
     .ref-name { font-size: 1.05rem; font-weight: 800; color: var(--brand); }
     .ref-role { font-size: 0.88rem; color: var(--muted); }
 
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      max-width: 880px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-media {
+      background: #0f172a;
+      max-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-foot {
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .lightbox-close {
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -578,12 +744,17 @@
 
     .hidden { display: none !important; }
 
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr; }
       .hero-header { flex-direction: column; align-items: flex-start; }
       .grid-2 { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: 1fr; }
@@ -592,9 +763,9 @@
     }
 
     @media print {
-      .topbar, .cta-row, .filter-bar, .btn-print { display: none !important; }
+      .topbar, .cta-row, .filter-bar, .btn-print, .media-btn, .lightbox { display: none !important; }
       body { background: #fff; }
-      .hero-main, .hero-side, .exp-card, .panel, .cert-card, .ref-card, .kpi, .sw-card {
+      .hero-main, .hero-side, .exp-card, .panel, .cert-card, .ref-card, .kpi, .sw-card, .media-card {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -612,6 +783,7 @@
       </a>
       <nav class="nav-links">
         <a href="#pengalaman">Pengalaman</a>
+        <a href="#dokumentasi">Galeri ICE</a>
         <a href="#pendidikan">Pendidikan</a>
         <a href="#keahlian">Keahlian</a>
         <a href="#sertifikasi">Sertifikasi</a>
@@ -795,6 +967,128 @@
             <li>Melakukan deskripsi batuan dan penanganan sample.</li>
             <li>Menyusun dan mengelola database pengeboran.</li>
           </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dokumentasi Proyek PT ICE -->
+    <section id="dokumentasi" class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">Dokumentasi Proyek — PT Indonesia Carbon Energy (ICE)</h2>
+        <span class="sec-sub">Klik gambar untuk memperbesar</span>
+      </div>
+
+      <div class="gallery-banner">
+        <strong>Ringkasan Peran di Proyek ICE (Batubara & Geoteknik):</strong> Pengawasan pengeboran eksplorasi dan geoteknik (<em>coring</em> & SPT), perencanaan titik bor, analisis kurva/sebaran titik bor, pencatatan <em>core logging</em> & deskripsi batuan, penyiapan sampel uji UCS, pemasangan patok kontrol lapangan, hingga pemodelan geologi/geoteknik.
+      </div>
+
+      <div class="gallery-grid">
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/plan%20bor%20ICE.png" data-title="Perencanaan Titik Bor (Drillhole Plan)">
+            <span class="media-tag">Planning</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/plan%20bor%20ICE.png" alt="Plan bor ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Perencanaan Titik Bor (Drillhole Plan)</div>
+            <p class="media-desc">Menyusun tata letak dan spasi titik bor eksplorasi/geoteknik berdasarkan kondisi topografi serta kebutuhan cakupan data bawah permukaan.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ice2%20patok.jpg" data-title="Pemasangan Patok & Kontrol Lapangan">
+            <span class="media-tag">Survey & Stakeout</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ice2%20patok.jpg" alt="Patok titik bor ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Pemasangan Patok & Kontrol Lapangan</div>
+            <p class="media-desc">Memastikan penandaan koordinat titik bor dan acuan elevasi terpasang jelas di lapangan sebelum mobilisasi rig dan pembukaan akses.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/running%20bor%20(1).JPG" data-title="Operasional Pengeboran Aktif (Running Drilling)">
+            <span class="media-tag">Drilling Ops</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/running%20bor%20(1).JPG" alt="Running bor ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Operasional Pengeboran Aktif (Running Drilling)</div>
+            <p class="media-desc">Mengawasi operasi rig pengeboran harian, parameter penetrasi, sirkulasi fluida/air bilasan, serta kepatuhan K3 dan pengendalian lingkungan.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Coring%20SPT.jpg" data-title="Coring & Uji SPT (Standard Penetration Test)">
+            <span class="media-tag">Geotechnical</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Coring%20SPT.jpg" alt="Coring SPT ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Coring & Uji SPT</div>
+            <p class="media-desc">Mengontrol pengambilan inti bor (<em>core recovery</em>) dan pengujian SPT untuk menilai daya dukung serta karakteristik tanah/batuan lapuk.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/deskripsi%20ICE.png" data-title="Deskripsi Litologi & Core Logging">
+            <span class="media-tag">Core Logging</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/deskripsi%20ICE.png" alt="Deskripsi ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Deskripsi Litologi & Core Logging</div>
+            <p class="media-desc">Mencatat interval kedalaman, jenis batuan/lapisan batubara, tingkat pelapukan, kekar, serta parameter RQD untuk basis data geoteknik.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/UCS%20sample%20ICE.JPG" data-title="Penyiapan Sampel Uji UCS">
+            <span class="media-tag">Lab Testing</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/UCS%20sample%20ICE.JPG" alt="UCS sample ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Penyiapan Sampel Uji UCS</div>
+            <p class="media-desc">Menyeleksi, melabeli, dan mengamankan sampel inti bor representatif untuk uji kuat tekan bebas (<em>Unconfined Compressive Strength</em>) di lab.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE%20curva%20garis%20titik%20bor.png" data-title="Analisis Kurva & Korelasi Titik Bor">
+            <span class="media-tag">Analysis</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE%20curva%20garis%20titik%20bor.png" alt="Kurva garis titik bor ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Analisis Kurva & Korelasi Titik Bor</div>
+            <p class="media-desc">Mengevaluasi tren garis korelasi antar-titik bor dan kurva parameter teknis untuk memastikan konsistensi data sebelum pemodelan.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/model%20ice.png" data-title="Pemodelan Geologi & Geoteknik">
+            <span class="media-tag">3D / Modeling</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/model%20ice.png" alt="Model ICE" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Pemodelan Geologi & Geoteknik</div>
+            <p class="media-desc">Mengintegrasikan data lubang bor dan hasil uji laboratorium ke dalam model lapisan/lereng untuk mendukung evaluasi kestabilan tambang.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE1.png" data-title="Dokumentasi Teknis Site ICE">
+            <span class="media-tag">Site Record</span>
+            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE1.png" alt="Dokumentasi ICE1" loading="lazy" />
+          </div>
+          <div class="media-body">
+            <div class="media-title">Dokumentasi Teknis Site ICE</div>
+            <p class="media-desc">Rekaman pendukung pelaporan progres eksplorasi, verifikasi data lapangan, serta arsip teknis proyek PT Indonesia Carbon Energy.</p>
+            <button class="media-btn" type="button">Lihat Detail</button>
+          </div>
         </article>
       </div>
     </section>
@@ -1038,11 +1332,28 @@
     </section>
   </main>
 
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-foot">
+        <div>
+          <div id="lightboxTitle" class="media-title"></div>
+          <div id="lightboxDesc" class="media-desc" style="margin-top:0.2rem;"></div>
+        </div>
+        <button id="lightboxClose" class="lightbox-close" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
     © 2026 Ripano Gusman • Kepala Divisi Mine Engineering
   </footer>
 
   <script>
+    // Filter Keahlian
     const buttons = document.querySelectorAll('.filter-btn');
     const panels = document.querySelectorAll('[data-cat]');
 
@@ -1060,6 +1371,43 @@
           }
         });
       });
+    });
+
+    // Lightbox Galeri
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.media-card').forEach((card) => {
+      const thumb = card.querySelector('.media-thumb');
+      const btn = card.querySelector('.media-btn');
+      const descText = card.querySelector('.media-desc').textContent;
+
+      const openModal = () => {
+        lightboxImg.src = thumb.dataset.src;
+        lightboxImg.alt = thumb.dataset.title;
+        lightboxTitle.textContent = thumb.dataset.title;
+        lightboxDesc.textContent = descText;
+        lightbox.classList.add('open');
+      };
+
+      thumb.addEventListener('click', openModal);
+      btn.addEventListener('click', openModal);
+    });
+
+    const closeModal = () => {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    };
+
+    lightboxClose.addEventListener('click', closeModal);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeModal();
     });
   </script>
 </body>
