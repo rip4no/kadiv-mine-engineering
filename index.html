@@ -317,10 +317,17 @@
     .sec-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.5rem 1rem;
       margin-bottom: 1.2rem;
+    }
+
+    .sec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .sec-title {
@@ -333,6 +340,24 @@
     .sec-sub {
       font-size: 0.84rem;
       color: var(--muted);
+    }
+
+    .btn-expand-all {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.42rem 0.82rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-expand-all:hover {
+      border-color: var(--brand-2);
+      color: var(--brand-2);
     }
 
     /* Timeline Experience */
@@ -400,16 +425,57 @@
 
     .exp-list li { margin-bottom: 0.42rem; }
 
-    /* Gallery / Documentation */
+    /* Inline Project Gallery Drawer */
+    .exp-gallery-wrap {
+      margin-top: 1.05rem;
+      padding-top: 0.95rem;
+      border-top: 1px dashed var(--line);
+    }
+
+    .btn-gallery-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid rgba(8, 126, 139, 0.32);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-gallery-toggle:hover,
+    .btn-gallery-toggle[aria-expanded="true"] {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .exp-gallery-panel {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 1rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    .exp-gallery-panel.open {
+      display: block;
+    }
+
     .gallery-banner {
       background: var(--surface);
       border: 1px solid var(--line);
       border-left: 4px solid var(--accent);
-      border-radius: var(--radius-md);
-      padding: 1.1rem 1.35rem;
-      margin-bottom: 1rem;
-      box-shadow: var(--shadow-sm);
-      font-size: 0.9rem;
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.05rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -418,7 +484,7 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .media-card {
@@ -458,46 +524,46 @@
 
     .media-tag {
       position: absolute;
-      top: 0.65rem;
-      left: 0.65rem;
+      top: 0.6rem;
+      left: 0.6rem;
       background: rgba(11, 57, 84, 0.88);
       color: #fff;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 0.22rem 0.6rem;
+      padding: 0.2rem 0.58rem;
       border-radius: 999px;
       backdrop-filter: blur(4px);
     }
 
     .media-body {
-      padding: 1rem 1.1rem 1.15rem;
+      padding: 0.9rem 1rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.3rem;
       flex: 1;
     }
 
     .media-title {
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--brand);
       line-height: 1.3;
     }
 
     .media-desc {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .media-btn {
       margin-top: auto;
-      padding-top: 0.5rem;
+      padding-top: 0.45rem;
       background: none;
       border: none;
       color: var(--brand-2);
       font-family: inherit;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-align: left;
       cursor: pointer;
@@ -763,8 +829,9 @@
     }
 
     @media print {
-      .topbar, .cta-row, .filter-bar, .btn-print, .media-btn, .lightbox { display: none !important; }
+      .topbar, .cta-row, .filter-bar, .btn-print, .btn-expand-all, .btn-gallery-toggle, .media-btn, .lightbox { display: none !important; }
       body { background: #fff; }
+      .exp-gallery-panel { display: block !important; }
       .hero-main, .hero-side, .exp-card, .panel, .cert-card, .ref-card, .kpi, .sw-card, .media-card {
         box-shadow: none;
         break-inside: avoid;
@@ -783,7 +850,7 @@
       </a>
       <nav class="nav-links">
         <a href="#pengalaman">Pengalaman</a>
-        <a href="#dokumentasi">Galeri Proyek</a>
+        <a href="#dokumentasi">Dokumentasi</a>
         <a href="#pendidikan">Pendidikan</a>
         <a href="#keahlian">Keahlian</a>
         <a href="#sertifikasi">Sertifikasi</a>
@@ -866,11 +933,17 @@
 
     <section id="pengalaman" class="sec">
       <div class="sec-head">
-        <h2 class="sec-title">Pengalaman Kerja</h2>
-        <span class="sec-sub">Rekam jejak teknis & kepemimpinan lapangan</span>
+        <div>
+          <h2 class="sec-title">Pengalaman Kerja & Dokumentasi Proyek</h2>
+          <span class="sec-sub">Klik tombol galeri di bawah setiap posisi untuk membuka bukti lapangan</span>
+        </div>
+        <div class="sec-actions">
+          <button id="expandAllGalleries" class="btn-expand-all" type="button">Buka Semua Galeri</button>
+        </div>
       </div>
 
       <div class="timeline">
+        <!-- 1. PT Waja Inti Lestari -->
         <article class="exp-card featured">
           <div class="exp-top">
             <div>
@@ -892,6 +965,7 @@
           </ul>
         </article>
 
+        <!-- 2. PT Bintang Mining Indonesia -->
         <article class="exp-card">
           <div class="exp-top">
             <div>
@@ -912,6 +986,7 @@
           </ul>
         </article>
 
+        <!-- 3. PT Supreme Nikel Indonesia (SNI) -->
         <article class="exp-card">
           <div class="exp-top">
             <div>
@@ -930,8 +1005,131 @@
             <li>Kontrol manajemen stockpile dan membuat plan barging.</li>
             <li>Mengatur kegiatan preparasi, laboratorium, serta kalibrasi XRF.</li>
           </ul>
+
+          <div id="dokumentasi" class="exp-gallery-wrap">
+            <button class="btn-gallery-toggle" type="button" aria-expanded="false" data-target="gal-sni">
+              <span>Dokumentasi Proyek SNI (9 Foto)</span>
+              <span class="toggle-arrow">+</span>
+            </button>
+
+            <div id="gal-sni" class="exp-gallery-panel">
+              <div class="gallery-banner">
+                <strong>Ringkasan Peran di PT Supreme Nikel Indonesia:</strong> Pengawasan mutu dari pit hingga <em>barging</em>, koordinasi <em>Grade Control</em> pada <em>selective mining</em>, SOP <em>sampling</em>, manajemen <em>stockpile</em>, <em>plan barging</em>, dan kalibrasi XRF.
+              </div>
+              <div class="gallery-grid">
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220113_113406.jpg" data-title="Kontrol Kualitas & Verifikasi Lapangan (SNI)">
+                    <span class="media-tag">QC Field</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220113_113406.jpg" alt="Dokumentasi SNI 13 Jan 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Kontrol Kualitas & Verifikasi Lapangan</div>
+                    <p class="media-desc">Pemeriksaan langsung kondisi material dan kesesuaian prosedur pengawasan mutu di area kerja agar standar kadar tetap terjaga.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220207_082605.jpg" data-title="Koordinasi Grade Control & Selective Mining">
+                    <span class="media-tag">Grade Control</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220207_082605.jpg" alt="Dokumentasi SNI 07 Feb 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Koordinasi Grade Control & Selective Mining</div>
+                    <p class="media-desc">Menyelaraskan pemisahan zona bijih (<em>ore</em>) dan pengawasan batas galian bersama tim operasi untuk menekan dilusi.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220215_090849.jpg" data-title="Pengambilan & Penanganan Sampel (Sampling SOP)">
+                    <span class="media-tag">Sampling</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220215_090849.jpg" alt="Dokumentasi SNI 15 Feb 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Pengambilan & Penanganan Sampel</div>
+                    <p class="media-desc">Menjalankan SOP <em>sampling</em> secara konsisten di pit, <em>stockpile</em>, maupun tongkang agar data analisis mewakili kondisi aktual.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220221_111421.jpg" data-title="Preparasi & Alur Laboratorium QC">
+                    <span class="media-tag">Lab & Prep</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220221_111421.jpg" alt="Dokumentasi SNI 21 Feb 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Preparasi & Alur Laboratorium QC</div>
+                    <p class="media-desc">Mengatur tahapan preparasi sampel dan pengujian laboratorium guna mendukung akurasi serta ketepatan waktu pelaporan kadar.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220222_100743.jpg" data-title="Manajemen Stockpile & Blending Kadar">
+                    <span class="media-tag">Stockpile</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220222_100743.jpg" alt="Dokumentasi SNI 22 Feb 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Manajemen Stockpile & Blending Kadar</div>
+                    <p class="media-desc">Mengontrol tata kelola <em>stockpile</em>, pencatatan tonase/kadar, serta kesiapan komposisi material sebelum pengiriman.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220315_101945.jpg" data-title="Kalibrasi XRF & Validasi Analisis">
+                    <span class="media-tag">XRF / QA</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220315_101945.jpg" alt="Dokumentasi SNI 15 Mar 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Kalibrasi XRF & Validasi Analisis</div>
+                    <p class="media-desc">Memastikan instrumen XRF terkalibrasi dan terverifikasi dengan standar acuan untuk menjaga keandalan hasil uji kadar.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220319_160959.jpg" data-title="Monitoring Kargo & Kesiapan Barging">
+                    <span class="media-tag">Cargo / Barging</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220319_160959.jpg" alt="Dokumentasi SNI 19 Mar 2022" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Monitoring Kargo & Kesiapan Barging</div>
+                    <p class="media-desc">Memantau kualitas muatan kargo dan pelaksanaan <em>plan barging</em> agar spesifikasi pengiriman sesuai kesepakatan.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220511_090915.jpg" data-title="Inspeksi Rutin Tim QC Lapangan">
+                    <span class="media-tag">Inspection</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220511_090915.jpg" alt="Dokumentasi SNI 11 Mei 2022 (1)" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Inspeksi Rutin Tim QC Lapangan</div>
+                    <p class="media-desc">Evaluasi kepatuhan kerja tim QC, ketertiban dokumentasi, serta penerapan keselamatan kerja di area operasional.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220511_091118.jpg" data-title="Dokumentasi Site PT Supreme Nikel Indonesia">
+                    <span class="media-tag">Site Record</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/20220511_091118.jpg" alt="Dokumentasi SNI 11 Mei 2022 (2)" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Dokumentasi Site PT Supreme Nikel Indonesia</div>
+                    <p class="media-desc">Arsip visual pengawasan mutu dan koordinasi lapangan selama masa tugas di PT Supreme Nikel Indonesia (Haltim).</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
         </article>
 
+        <!-- 4. PT Geo Gea Mineralindo (GGM) -->
         <article class="exp-card">
           <div class="exp-top">
             <div>
@@ -949,8 +1147,131 @@
             <li>Mengevaluasi progress pencapaian pengeboran mingguan dan bulanan.</li>
             <li>Mengelola database dalam keperluan pelaporan estimasi SDC.</li>
           </ul>
+
+          <div class="exp-gallery-wrap">
+            <button class="btn-gallery-toggle" type="button" aria-expanded="false" data-target="gal-ggm">
+              <span>Dokumentasi Proyek GGM (9 Foto)</span>
+              <span class="toggle-arrow">+</span>
+            </button>
+
+            <div id="gal-ggm" class="exp-gallery-panel">
+              <div class="gallery-banner">
+                <strong>Ringkasan Peran di PT Geo Gea Mineralindo:</strong> Operasional harian tambang nikel (<em>land clearing</em>, <em>overburden</em>, <em>ore getting</em>, <em>loading</em>, <em>hauling</em>, <em>barging</em>), <em>fleet management</em>, pemeliharaan <em>haul road</em>, serta evaluasi pengeboran & database SDC.
+              </div>
+              <div class="gallery-grid">
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20jalan.jpg" data-title="Perawatan & Geometri Jalan Angkut (Haul Road)">
+                    <span class="media-tag">Haul Road</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20jalan.jpg" alt="Jalan angkut GGM" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Perawatan & Geometri Jalan Angkut</div>
+                    <p class="media-desc">Memantau kelayakan permukaan, lebar efektif, dan sistem drainase jalan angkut (<em>haul road</em>) untuk menjaga keamanan lalu lintas unit dan efisiensi <em>cycle time</em>.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%2Chauling.jpg" data-title="Aktivitas Hauling & Pengangkutan Material">
+                    <span class="media-tag">Hauling Ops</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%2Chauling.jpg" alt="Aktivitas hauling GGM" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Aktivitas Hauling & Pengangkutan Material</div>
+                    <p class="media-desc">Mengatur alokasi armada <em>dump truck</em>, arus lalu lintas hauling, dan <em>match factor</em> antara alat gali-muat dengan unit angkut agar target ritase harian tercapai.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20barging.jpg" data-title="Dukungan Pengapalan & Aktivitas Barging">
+                    <span class="media-tag">Barging</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20barging.jpg" alt="Aktivitas barging GGM" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Dukungan Pengapalan & Aktivitas Barging</div>
+                    <p class="media-desc">Koordinasi lapangan dalam kesiapan material dan kelancaran alur pemuatan ke tongkang (<em>barging</em>) sesuai rencana pengapalan.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(1).jpg" data-title="Pengawasan Operasional Front Penambangan">
+                    <span class="media-tag">Mine Ops</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(1).jpg" alt="Operasional GGM 1" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Pengawasan Operasional Front Penambangan</div>
+                    <p class="media-desc">Kontrol teknis harian di area kerja pit mulai dari penataan front galian hingga pengawasan kestabilan area operasional sesuai <em>mine plan</em>.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(2).jpg" data-title="Koordinasi Fleet & Alat Berat di Lapangan">
+                    <span class="media-tag">Fleet Mgmt</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(2).jpg" alt="Operasional GGM 2" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Koordinasi Fleet & Alat Berat</div>
+                    <p class="media-desc">Distribusi unit <em>excavator</em>, <em>dump truck</em>, dan alat pendukung pada setiap shift untuk meminimalkan waktu tunggu (<em>idle</em>) dan meningkatkan produktivitas.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(3).jpg" data-title="Kontrol Penggalian Ore & Overburden">
+                    <span class="media-tag">Ore Getting</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(3).jpg" alt="Operasional GGM 3" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Kontrol Penggalian Ore & Overburden</div>
+                    <p class="media-desc">Memastikan kegiatan pengupasan lapisan penutup (<em>overburden</em>) dan pengambilan bijih nikel berjalan tertib, aman, dan tepat sasaran.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(4).jpg" data-title="Inspeksi K3 & Keselamatan Area Kerja">
+                    <span class="media-tag">Safety & K3</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(4).jpg" alt="Operasional GGM 4" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Inspeksi K3 & Keselamatan Area Kerja</div>
+                    <p class="media-desc">Pengawasan kepatuhan operator dan kru terhadap prosedur K3 serta pencegahan tindakan maupun kondisi tidak aman di lingkungan pit.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(5).jpg" data-title="Monitoring Progres Lapangan & Evaluasi Harian">
+                    <span class="media-tag">Monitoring</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(5).jpg" alt="Operasional GGM 5" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Monitoring Progres Lapangan</div>
+                    <p class="media-desc">Pencatatan dokumentasi progres operasional dan verifikasi aktual lapangan sebagai bahan evaluasi mingguan serta bulanan.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm6.jpg" data-title="Dokumentasi Site PT Geo Gea Mineralindo">
+                    <span class="media-tag">Site Record</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm6.jpg" alt="Dokumentasi GGM 6" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Dokumentasi Site PT Geo Gea Mineralindo</div>
+                    <p class="media-desc">Arsip visual kegiatan operasional penambangan dan dukungan teknis selama masa tugas di PT Geo Gea Mineralindo (Sulawesi Tenggara).</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
         </article>
 
+        <!-- 5. PT Indonesia Carbon Energy (ICE) -->
         <article class="exp-card">
           <div class="exp-top">
             <div>
@@ -967,251 +1288,129 @@
             <li>Melakukan deskripsi batuan dan penanganan sample.</li>
             <li>Menyusun dan mengelola database pengeboran.</li>
           </ul>
+
+          <div class="exp-gallery-wrap">
+            <button class="btn-gallery-toggle" type="button" aria-expanded="false" data-target="gal-ice">
+              <span>Dokumentasi Proyek ICE (9 Foto)</span>
+              <span class="toggle-arrow">+</span>
+            </button>
+
+            <div id="gal-ice" class="exp-gallery-panel">
+              <div class="gallery-banner">
+                <strong>Ringkasan Peran di Proyek ICE (Batubara & Geoteknik):</strong> Pengawasan pengeboran eksplorasi & geoteknik (<em>coring</em> & SPT), perencanaan titik bor, analisis kurva/sebaran titik bor, <em>core logging</em> & deskripsi batuan, sampel uji UCS, pemasangan patok kontrol, hingga pemodelan.
+              </div>
+              <div class="gallery-grid">
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/plan%20bor%20ICE.png" data-title="Perencanaan Titik Bor (Drillhole Plan)">
+                    <span class="media-tag">Planning</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/plan%20bor%20ICE.png" alt="Plan bor ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Perencanaan Titik Bor (Drillhole Plan)</div>
+                    <p class="media-desc">Menyusun tata letak dan spasi titik bor eksplorasi/geoteknik berdasarkan kondisi topografi serta kebutuhan cakupan data bawah permukaan.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ice2%20patok.jpg" data-title="Pemasangan Patok & Kontrol Lapangan">
+                    <span class="media-tag">Survey & Stakeout</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ice2%20patok.jpg" alt="Patok titik bor ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Pemasangan Patok & Kontrol Lapangan</div>
+                    <p class="media-desc">Memastikan penandaan koordinat titik bor dan acuan elevasi terpasang jelas di lapangan sebelum mobilisasi rig dan pembukaan akses.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/running%20bor%20(1).JPG" data-title="Operasional Pengeboran Aktif (Running Drilling)">
+                    <span class="media-tag">Drilling Ops</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/running%20bor%20(1).JPG" alt="Running bor ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Operasional Pengeboran Aktif (Running Drilling)</div>
+                    <p class="media-desc">Mengawasi operasi rig pengeboran harian, parameter penetrasi, sirkulasi fluida/air bilasan, serta kepatuhan K3 dan pengendalian lingkungan.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Coring%20SPT.jpg" data-title="Coring & Uji SPT (Standard Penetration Test)">
+                    <span class="media-tag">Geotechnical</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Coring%20SPT.jpg" alt="Coring SPT ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Coring & Uji SPT</div>
+                    <p class="media-desc">Mengontrol pengambilan inti bor (<em>core recovery</em>) dan pengujian SPT untuk menilai daya dukung serta karakteristik tanah/batuan lapuk.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/deskripsi%20ICE.png" data-title="Deskripsi Litologi & Core Logging">
+                    <span class="media-tag">Core Logging</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/deskripsi%20ICE.png" alt="Deskripsi ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Deskripsi Litologi & Core Logging</div>
+                    <p class="media-desc">Mencatat interval kedalaman, jenis batuan/lapisan batubara, tingkat pelapukan, kekar, serta parameter RQD untuk basis data geoteknik.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/UCS%20sample%20ICE.JPG" data-title="Penyiapan Sampel Uji UCS">
+                    <span class="media-tag">Lab Testing</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/UCS%20sample%20ICE.JPG" alt="UCS sample ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Penyiapan Sampel Uji UCS</div>
+                    <p class="media-desc">Menyeleksi, melabeli, dan mengamankan sampel inti bor representatif untuk uji kuat tekan bebas (<em>Unconfined Compressive Strength</em>) di lab.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE%20curva%20garis%20titik%20bor.png" data-title="Analisis Kurva & Korelasi Titik Bor">
+                    <span class="media-tag">Analysis</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE%20curva%20garis%20titik%20bor.png" alt="Kurva garis titik bor ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Analisis Kurva & Korelasi Titik Bor</div>
+                    <p class="media-desc">Mengevaluasi tren garis korelasi antar-titik bor dan kurva parameter teknis untuk memastikan konsistensi data sebelum pemodelan.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/model%20ice.png" data-title="Pemodelan Geologi & Geoteknik">
+                    <span class="media-tag">3D / Modeling</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/model%20ice.png" alt="Model ICE" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Pemodelan Geologi & Geoteknik</div>
+                    <p class="media-desc">Mengintegrasikan data lubang bor dan hasil uji laboratorium ke dalam model lapisan/lereng untuk mendukung evaluasi kestabilan tambang.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+
+                <article class="media-card">
+                  <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE1.png" data-title="Dokumentasi Teknis Site ICE">
+                    <span class="media-tag">Site Record</span>
+                    <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE1.png" alt="Dokumentasi ICE1" loading="lazy" />
+                  </div>
+                  <div class="media-body">
+                    <div class="media-title">Dokumentasi Teknis Site ICE</div>
+                    <p class="media-desc">Rekaman pendukung pelaporan progres eksplorasi, verifikasi data lapangan, serta arsip teknis proyek PT Indonesia Carbon Energy.</p>
+                    <button class="media-btn" type="button">Lihat Detail</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
         </article>
-      </div>
-    </section>
-
-    <!-- Dokumentasi Proyek -->
-    <section id="dokumentasi" class="sec">
-      <div class="sec-head">
-        <h2 class="sec-title">Dokumentasi Proyek — PT Indonesia Carbon Energy (ICE)</h2>
-        <span class="sec-sub">Klik gambar untuk memperbesar</span>
-      </div>
-
-      <div class="gallery-banner">
-        <strong>Ringkasan Peran di Proyek ICE (Batubara & Geoteknik):</strong> Pengawasan pengeboran eksplorasi dan geoteknik (<em>coring</em> & SPT), perencanaan titik bor, analisis kurva/sebaran titik bor, pencatatan <em>core logging</em> & deskripsi batuan, penyiapan sampel uji UCS, pemasangan patok kontrol lapangan, hingga pemodelan geologi/geoteknik.
-      </div>
-
-      <div class="gallery-grid">
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/plan%20bor%20ICE.png" data-title="Perencanaan Titik Bor (Drillhole Plan)">
-            <span class="media-tag">Planning</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/plan%20bor%20ICE.png" alt="Plan bor ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Perencanaan Titik Bor (Drillhole Plan)</div>
-            <p class="media-desc">Menyusun tata letak dan spasi titik bor eksplorasi/geoteknik berdasarkan kondisi topografi serta kebutuhan cakupan data bawah permukaan.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ice2%20patok.jpg" data-title="Pemasangan Patok & Kontrol Lapangan">
-            <span class="media-tag">Survey & Stakeout</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ice2%20patok.jpg" alt="Patok titik bor ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Pemasangan Patok & Kontrol Lapangan</div>
-            <p class="media-desc">Memastikan penandaan koordinat titik bor dan acuan elevasi terpasang jelas di lapangan sebelum mobilisasi rig dan pembukaan akses.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/running%20bor%20(1).JPG" data-title="Operasional Pengeboran Aktif (Running Drilling)">
-            <span class="media-tag">Drilling Ops</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/running%20bor%20(1).JPG" alt="Running bor ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Operasional Pengeboran Aktif (Running Drilling)</div>
-            <p class="media-desc">Mengawasi operasi rig pengeboran harian, parameter penetrasi, sirkulasi fluida/air bilasan, serta kepatuhan K3 dan pengendalian lingkungan.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Coring%20SPT.jpg" data-title="Coring & Uji SPT (Standard Penetration Test)">
-            <span class="media-tag">Geotechnical</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Coring%20SPT.jpg" alt="Coring SPT ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Coring & Uji SPT</div>
-            <p class="media-desc">Mengontrol pengambilan inti bor (<em>core recovery</em>) dan pengujian SPT untuk menilai daya dukung serta karakteristik tanah/batuan lapuk.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/deskripsi%20ICE.png" data-title="Deskripsi Litologi & Core Logging">
-            <span class="media-tag">Core Logging</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/deskripsi%20ICE.png" alt="Deskripsi ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Deskripsi Litologi & Core Logging</div>
-            <p class="media-desc">Mencatat interval kedalaman, jenis batuan/lapisan batubara, tingkat pelapukan, kekar, serta parameter RQD untuk basis data geoteknik.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/UCS%20sample%20ICE.JPG" data-title="Penyiapan Sampel Uji UCS">
-            <span class="media-tag">Lab Testing</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/UCS%20sample%20ICE.JPG" alt="UCS sample ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Penyiapan Sampel Uji UCS</div>
-            <p class="media-desc">Menyeleksi, melabeli, dan mengamankan sampel inti bor representatif untuk uji kuat tekan bebas (<em>Unconfined Compressive Strength</em>) di lab.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE%20curva%20garis%20titik%20bor.png" data-title="Analisis Kurva & Korelasi Titik Bor">
-            <span class="media-tag">Analysis</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE%20curva%20garis%20titik%20bor.png" alt="Kurva garis titik bor ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Analisis Kurva & Korelasi Titik Bor</div>
-            <p class="media-desc">Mengevaluasi tren garis korelasi antar-titik bor dan kurva parameter teknis untuk memastikan konsistensi data sebelum pemodelan.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/model%20ice.png" data-title="Pemodelan Geologi & Geoteknik">
-            <span class="media-tag">3D / Modeling</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/model%20ice.png" alt="Model ICE" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Pemodelan Geologi & Geoteknik</div>
-            <p class="media-desc">Mengintegrasikan data lubang bor dan hasil uji laboratorium ke dalam model lapisan/lereng untuk mendukung evaluasi kestabilan tambang.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-
-        <article class="media-card">
-          <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE1.png" data-title="Dokumentasi Teknis Site ICE">
-            <span class="media-tag">Site Record</span>
-            <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ICE1.png" alt="Dokumentasi ICE1" loading="lazy" />
-          </div>
-          <div class="media-body">
-            <div class="media-title">Dokumentasi Teknis Site ICE</div>
-            <p class="media-desc">Rekaman pendukung pelaporan progres eksplorasi, verifikasi data lapangan, serta arsip teknis proyek PT Indonesia Carbon Energy.</p>
-            <button class="media-btn" type="button">Lihat Detail</button>
-          </div>
-        </article>
-      </div>
-
-      <!-- Dokumentasi Proyek PT Geo Gea Mineralindo (GGM) -->
-      <div style="margin-top: 2.5rem;">
-        <div class="sec-head" style="margin-bottom: 0.9rem;">
-          <h3 class="sec-title" style="font-size: 1.18rem;">Dokumentasi Proyek — PT Geo Gea Mineralindo (GGM)</h3>
-          <span class="sec-sub">Nikel • Sulawesi Tenggara • 03/2018 – 06/2020</span>
-        </div>
-
-        <div class="gallery-banner">
-          <strong>Ringkasan Peran di PT Geo Gea Mineralindo:</strong> Mengawasi operasional harian tambang nikel (<em>land clearing</em>, <em>overburden</em>, <em>ore getting</em>, <em>loading</em>, <em>hauling</em>, hingga koordinasi <em>barging</em>), manajemen alat berat (<em>fleet management</em>), pemeliharaan jalan angkut (<em>hauling road</em>), serta evaluasi progres pengeboran dan pengelolaan database estimasi SDC.
-        </div>
-
-        <div class="gallery-grid">
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20jalan.jpg" data-title="Perawatan & Geometri Jalan Angkut (Haul Road)">
-              <span class="media-tag">Haul Road</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20jalan.jpg" alt="Jalan angkut GGM" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Perawatan & Geometri Jalan Angkut</div>
-              <p class="media-desc">Memantau kelayakan permukaan, lebar efektif, dan sistem drainase jalan angkut (<em>haul road</em>) untuk menjaga keamanan lalu lintas unit dan efisiensi <em>cycle time</em>.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%2Chauling.jpg" data-title="Aktivitas Hauling & Pengangkutan Material">
-              <span class="media-tag">Hauling Ops</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%2Chauling.jpg" alt="Aktivitas hauling GGM" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Aktivitas Hauling & Pengangkutan Material</div>
-              <p class="media-desc">Mengatur alokasi armada <em>dump truck</em>, arus lalu lintas hauling, dan <em>match factor</em> antara alat gali-muat dengan unit angkut agar target ritase harian tercapai.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20barging.jpg" data-title="Dukungan Pengapalan & Aktivitas Barging">
-              <span class="media-tag">Barging</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20barging.jpg" alt="Aktivitas barging GGM" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Dukungan Pengapalan & Aktivitas Barging</div>
-              <p class="media-desc">Koordinasi lapangan dalam kesiapan material dan kelancaran alur pemuatan ke tongkang (<em>barging</em>) sesuai rencana pengapalan.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(1).jpg" data-title="Pengawasan Operasional Front Penambangan">
-              <span class="media-tag">Mine Ops</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(1).jpg" alt="Operasional GGM 1" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Pengawasan Operasional Front Penambangan</div>
-              <p class="media-desc">Kontrol teknis harian di area kerja pit mulai dari penataan front galian hingga pengawasan kestabilan area operasional sesuai <em>mine plan</em>.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(2).jpg" data-title="Koordinasi Fleet & Alat Berat di Lapangan">
-              <span class="media-tag">Fleet Mgmt</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(2).jpg" alt="Operasional GGM 2" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Koordinasi Fleet & Alat Berat</div>
-              <p class="media-desc">Distribusi unit <em>excavator</em>, <em>dump truck</em>, dan alat pendukung pada setiap shift untuk meminimalkan waktu tunggu (<em>idle</em>) dan meningkatkan produktivitas.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(3).jpg" data-title="Kontrol Penggalian Ore & Overburden">
-              <span class="media-tag">Ore Getting</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(3).jpg" alt="Operasional GGM 3" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Kontrol Penggalian Ore & Overburden</div>
-              <p class="media-desc">Memastikan kegiatan pengupasan lapisan penutup (<em>overburden</em>) dan pengambilan bijih nikel berjalan tertib, aman, dan tepat sasaran.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(4).jpg" data-title="Inspeksi K3 & Keselamatan Area Kerja">
-              <span class="media-tag">Safety & K3</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(4).jpg" alt="Operasional GGM 4" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Inspeksi K3 & Keselamatan Area Kerja</div>
-              <p class="media-desc">Pengawasan kepatuhan operator dan kru terhadap prosedur K3 serta pencegahan tindakan maupun kondisi tidak aman di lingkungan pit.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(5).jpg" data-title="Monitoring Progres Lapangan & Evaluasi Harian">
-              <span class="media-tag">Monitoring</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm%20(5).jpg" alt="Operasional GGM 5" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Monitoring Progres Lapangan</div>
-              <p class="media-desc">Pencatatan dokumentasi progres operasional dan verifikasi aktual lapangan sebagai bahan evaluasi mingguan serta bulanan.</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-
-          <article class="media-card">
-            <div class="media-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm6.jpg" data-title="Dokumentasi Site PT Geo Gea Mineralindo">
-              <span class="media-tag">Site Record</span>
-              <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm6.jpg" alt="Dokumentasi GGM 6" loading="lazy" />
-            </div>
-            <div class="media-body">
-              <div class="media-title">Dokumentasi Site PT Geo Gea Mineralindo</div>
-              <p class="media-desc">Arsip visual kegiatan operasional penambangan dan dukungan teknis selama masa tugas di PT Geo Gea Mineralindo (Sulawesi Tenggara).</p>
-              <button class="media-btn" type="button">Lihat Detail</button>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -1493,6 +1692,32 @@
           }
         });
       });
+    });
+
+    // Toggle Galeri per Pengalaman
+    const galleryToggles = document.querySelectorAll('.btn-gallery-toggle');
+    const expandAllBtn = document.getElementById('expandAllGalleries');
+
+    function setGalleryState(btn, open) {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      btn.setAttribute('aria-expanded', String(open));
+      target.classList.toggle('open', open);
+      const arrow = btn.querySelector('.toggle-arrow');
+      if (arrow) arrow.textContent = open ? '−' : '+';
+    }
+
+    galleryToggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        setGalleryState(btn, !isOpen);
+      });
+    });
+
+    expandAllBtn.addEventListener('click', () => {
+      const allOpen = Array.from(galleryToggles).every((b) => b.getAttribute('aria-expanded') === 'true');
+      galleryToggles.forEach((btn) => setGalleryState(btn, !allOpen));
+      expandAllBtn.textContent = allOpen ? 'Buka Semua Galeri' : 'Tutup Semua Galeri';
     });
 
     // Lightbox Galeri
