@@ -464,9 +464,7 @@
       border-radius: var(--radius-md);
     }
 
-    .exp-gallery-panel.open {
-      display: block;
-    }
+    .exp-gallery-panel.open { display: block; }
 
     .gallery-banner {
       background: var(--surface);
@@ -512,12 +510,22 @@
       cursor: zoom-in;
     }
 
+    .media-thumb.doc-thumb {
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+    }
+
     .media-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.3s ease;
+    }
+
+    .media-thumb.doc-thumb img {
+      object-fit: contain;
+      padding: 0.4rem;
     }
 
     .media-card:hover .media-thumb img { transform: scale(1.04); }
@@ -588,6 +596,27 @@
 
     .panel-title { font-size: 1rem; font-weight: 800; color: var(--brand); }
     .panel-sub { font-size: 0.88rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .edu-doc-row {
+      margin-top: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--line);
+    }
+
+    .edu-doc-preview {
+      width: 76px;
+      height: 54px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      object-fit: cover;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
 
     /* Skills & Filter */
     .filter-bar {
@@ -669,10 +698,7 @@
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
     }
 
-    .app-icon svg {
-      width: 24px;
-      height: 24px;
-    }
+    .app-icon svg { width: 24px; height: 24px; }
 
     .sw-body { min-width: 0; }
     .sw-body strong {
@@ -720,6 +746,19 @@
       background: var(--brand-soft);
       padding: 0.2rem 0.58rem;
       border-radius: 6px;
+    }
+
+    .cert-docs-wrap {
+      margin-top: 1.35rem;
+    }
+
+    .cert-docs-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
     }
 
     /* Reference */
@@ -1417,6 +1456,7 @@
     <section id="pendidikan" class="sec">
       <div class="sec-head">
         <h2 class="sec-title">Pendidikan</h2>
+        <span class="sec-sub">Klik pratinjau ijazah untuk memperbesar</span>
       </div>
       <div class="grid-2">
         <div class="panel">
@@ -1426,6 +1466,21 @@
         <div class="panel">
           <div class="panel-title">SMA</div>
           <div class="panel-sub">SMA Negeri 1 Lubuklinggau • 2008 – 2011</div>
+          <div class="edu-doc-row">
+            <div>
+              <div style="font-size:0.84rem;font-weight:700;color:var(--brand);">Ijazah SMA</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Dokumen pendukung pendidikan menengah</div>
+            </div>
+            <img
+              class="edu-doc-preview media-thumb"
+              data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg"
+              data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau"
+              data-desc="Dokumen ijazah pendidikan menengah atas (2008 – 2011)."
+              src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg"
+              alt="Ijazah SMA Negeri 1 Lubuklinggau"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -1623,6 +1678,7 @@
     <section id="sertifikasi" class="sec">
       <div class="sec-head">
         <h2 class="sec-title">Pelatihan & Sertifikasi</h2>
+        <span class="sec-sub">Kompetensi resmi & dokumen pendukung</span>
       </div>
       <div class="cert-grid">
         <div class="cert-card"><div><div class="cert-name">POM (Pengawas Operasional Madya)</div><div class="cert-org">BNSP</div></div><span class="cert-date">2025 – 2030</span></div>
@@ -1635,6 +1691,153 @@
         <div class="cert-card"><div><div class="cert-name">Pelatihan Perencanaan Tambang Surpac</div><div class="cert-org">Pelatihan</div></div><span class="cert-date">6–8 Okt 2023</span></div>
         <div class="cert-card"><div><div class="cert-name">Pelatihan Pemetaan Menggunakan Drone</div><div class="cert-org">Pelatihan</div></div><span class="cert-date">16–17 July 2021</span></div>
         <div class="cert-card"><div><div class="cert-name">Pelatihan Sistem Management K3</div><div class="cert-org">Pelatihan</div></div><span class="cert-date">17 Nov 2019</span></div>
+      </div>
+
+      <!-- Dokumen Pendukung Sertifikasi (Data Pendukung 001 - 013) -->
+      <div class="cert-docs-wrap">
+        <div class="cert-docs-head">
+          <h3 class="panel-title" style="font-size:1.08rem;">Arsip Dokumen Pendukung Sertifikasi (11 Lembar)</h3>
+          <button id="toggleCertDocs" class="btn-gallery-toggle" type="button" aria-expanded="true" data-target="gal-certs">
+            <span>Sembunyikan / Tampilkan Arsip</span>
+            <span class="toggle-arrow">−</span>
+          </button>
+        </div>
+
+        <div id="gal-certs" class="exp-gallery-panel open">
+          <div class="gallery-grid">
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_001.png" data-title="Data Pendukung Sertifikasi #001">
+                <span class="media-tag">Doc 001</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_001.png" alt="Data Pendukung 001" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #001</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_002.png" data-title="Data Pendukung Sertifikasi #002">
+                <span class="media-tag">Doc 002</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_002.png" alt="Data Pendukung 002" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #002</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_003.png" data-title="Data Pendukung Sertifikasi #003">
+                <span class="media-tag">Doc 003</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_003.png" alt="Data Pendukung 003" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #003</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_005.png" data-title="Data Pendukung Sertifikasi #005">
+                <span class="media-tag">Doc 005</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_005.png" alt="Data Pendukung 005" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #005</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_006.png" data-title="Data Pendukung Sertifikasi #006">
+                <span class="media-tag">Doc 006</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_006.png" alt="Data Pendukung 006" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #006</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_008.png" data-title="Data Pendukung Sertifikasi #008">
+                <span class="media-tag">Doc 008</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_008.png" alt="Data Pendukung 008" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #008</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_009.png" data-title="Data Pendukung Sertifikasi #009">
+                <span class="media-tag">Doc 009</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_009.png" alt="Data Pendukung 009" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #009</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_010.png" data-title="Data Pendukung Sertifikasi #010">
+                <span class="media-tag">Doc 010</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_010.png" alt="Data Pendukung 010" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #010</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_011.png" data-title="Data Pendukung Sertifikasi #011">
+                <span class="media-tag">Doc 011</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_011.png" alt="Data Pendukung 011" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #011</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_012.png" data-title="Data Pendukung Sertifikasi #012">
+                <span class="media-tag">Doc 012</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_012.png" alt="Data Pendukung 012" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #012</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="media-thumb doc-thumb" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_013.png" data-title="Data Pendukung Sertifikasi #013">
+                <span class="media-tag">Doc 013</span>
+                <img src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/Data%20Pendukung_013.png" alt="Data Pendukung 013" loading="lazy" />
+              </div>
+              <div class="media-body">
+                <div class="media-title">Data Pendukung #013</div>
+                <p class="media-desc">Dokumen pendukung kompetensi / sertifikat pelatihan pertambangan.</p>
+                <button class="media-btn" type="button">Lihat Detail</button>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1694,7 +1897,7 @@
       });
     });
 
-    // Toggle Galeri per Pengalaman
+    // Toggle Galeri per Pengalaman & Arsip Sertifikat
     const galleryToggles = document.querySelectorAll('.btn-gallery-toggle');
     const expandAllBtn = document.getElementById('expandAllGalleries');
 
@@ -1715,33 +1918,41 @@
     });
 
     expandAllBtn.addEventListener('click', () => {
-      const allOpen = Array.from(galleryToggles).every((b) => b.getAttribute('aria-expanded') === 'true');
-      galleryToggles.forEach((btn) => setGalleryState(btn, !allOpen));
+      const expToggles = Array.from(document.querySelectorAll('.exp-gallery-wrap .btn-gallery-toggle'));
+      const allOpen = expToggles.every((b) => b.getAttribute('aria-expanded') === 'true');
+      expToggles.forEach((btn) => setGalleryState(btn, !allOpen));
       expandAllBtn.textContent = allOpen ? 'Buka Semua Galeri' : 'Tutup Semua Galeri';
     });
 
-    // Lightbox Galeri
+    // Lightbox Galeri & Dokumen
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxDesc = document.getElementById('lightboxDesc');
     const lightboxClose = document.getElementById('lightboxClose');
 
+    function openLightbox(src, title, desc) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = title;
+      lightboxDesc.textContent = desc;
+      lightbox.classList.add('open');
+    }
+
     document.querySelectorAll('.media-card').forEach((card) => {
       const thumb = card.querySelector('.media-thumb');
       const btn = card.querySelector('.media-btn');
       const descText = card.querySelector('.media-desc').textContent;
 
-      const openModal = () => {
-        lightboxImg.src = thumb.dataset.src;
-        lightboxImg.alt = thumb.dataset.title;
-        lightboxTitle.textContent = thumb.dataset.title;
-        lightboxDesc.textContent = descText;
-        lightbox.classList.add('open');
-      };
-
+      const openModal = () => openLightbox(thumb.dataset.src, thumb.dataset.title, descText);
       thumb.addEventListener('click', openModal);
-      btn.addEventListener('click', openModal);
+      if (btn) btn.addEventListener('click', openModal);
+    });
+
+    document.querySelectorAll('.edu-doc-preview').forEach((img) => {
+      img.addEventListener('click', () => {
+        openLightbox(img.dataset.src, img.dataset.title, img.dataset.desc);
+      });
     });
 
     const closeModal = () => {
