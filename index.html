@@ -402,11 +402,11 @@
     }
 
     .company-logo-box {
-      width: 112px;
-      height: 54px;
+      width: 132px;
+      height: 56px;
       border-radius: 10px;
       border: 1px solid var(--line);
-      padding: 0.35rem 0.55rem;
+      padding: 0.35rem 0.6rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -419,9 +419,8 @@
       background: #ffffff;
     }
 
-    .company-logo-box.dark {
-      background: #0b0f17;
-      border-color: #1e293b;
+    .company-logo-box.soft {
+      background: #f1f5f9;
     }
 
     .company-logo-box img {
@@ -849,18 +848,28 @@
     }
 
     .lightbox-media {
+      position: relative;
       background: #0f172a;
+      min-height: 220px;
       max-height: 70vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      padding: 1rem;
     }
 
     .lightbox-media img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 66vh;
       object-fit: contain;
       display: block;
+    }
+
+    .lightbox-status {
+      text-align: center;
+      max-width: 440px;
     }
 
     .lightbox-foot {
@@ -957,7 +966,7 @@
         <a href="#keahlian">Keahlian</a>
         <a href="#sertifikasi">Sertifikasi</a>
         <a href="#referensi">Referensi</a>
-        <button class="btn-print" onclick="window.print()">Cetak / PDF</button>
+        <button class="btn-print" type="button" onclick="window.print()">Cetak / PDF</button>
       </nav>
     </div>
   </header>
@@ -1262,11 +1271,11 @@
         <article class="exp-card">
           <div class="exp-top">
             <div class="exp-brand-left">
-              <div class="company-logo-box dark">
+              <div class="company-logo-box light">
                 <img
-                  src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/logo%20ggm.jpeg"
+                  src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/ggm.jpg"
                   alt="Logo PT Geo Gea Mineralindo"
-                  onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/logo%20ggm_2.jpeg';"
+                  onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/logo%20ggm.jpeg';"
                 />
               </div>
               <div>
@@ -1413,11 +1422,11 @@
         <article class="exp-card">
           <div class="exp-top">
             <div class="exp-brand-left">
-              <div class="company-logo-box dark">
+              <div class="company-logo-box soft">
                 <img
-                  src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Logo%20ice.png"
+                  src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/image_a91046.png"
                   alt="Logo PT Indonesia Carbon Energy"
-                  onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Logo%20ice_2.png';"
+                  onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Logo%20ice.png';"
                 />
               </div>
               <div>
@@ -1575,6 +1584,7 @@
               class="btn-doc-view doc-trigger"
               type="button"
               data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png"
+              data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Ijazah%20S1%20Teknik%20Geologi.png"
               data-title="Ijazah S1 Teknik Geologi — STTNAS Yogyakarta"
               data-desc="Dokumen Ijazah Sarjana Teknik Geologi (2011 – 2017)."
             >
@@ -1585,6 +1595,7 @@
               src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png"
               alt="Ijazah S1 Teknik Geologi"
               data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png"
+              data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Ijazah%20S1%20Teknik%20Geologi.png"
               data-title="Ijazah S1 Teknik Geologi — STTNAS Yogyakarta"
               data-desc="Dokumen Ijazah Sarjana Teknik Geologi (2011 – 2017)."
               loading="lazy"
@@ -1600,6 +1611,7 @@
               class="btn-doc-view doc-trigger"
               type="button"
               data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg"
+              data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/ijazah%20SMA.jpg"
               data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau"
               data-desc="Dokumen Ijazah SMA Negeri 1 Lubuklinggau (2008 – 2011)."
             >
@@ -1610,6 +1622,7 @@
               src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg"
               alt="Ijazah SMA Negeri 1 Lubuklinggau"
               data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg"
+              data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/ijazah%20SMA.jpg"
               data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau"
               data-desc="Dokumen Ijazah SMA Negeri 1 Lubuklinggau (2008 – 2011)."
               loading="lazy"
@@ -1626,10 +1639,10 @@
       </div>
 
       <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">Semua</button>
-        <button class="filter-btn" data-filter="technical">Technical</button>
-        <button class="filter-btn" data-filter="leadership">Leadership</button>
-        <button class="filter-btn" data-filter="software">Software & XRF</button>
+        <button class="filter-btn active" type="button" data-filter="all">Semua</button>
+        <button class="filter-btn" type="button" data-filter="technical">Technical</button>
+        <button class="filter-btn" type="button" data-filter="leadership">Leadership</button>
+        <button class="filter-btn" type="button" data-filter="software">Software & XRF</button>
       </div>
 
       <div class="grid-2" style="margin-bottom: 1rem;">
@@ -1822,7 +1835,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">2025 – 2030</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" data-title="Sertifikat POM (BNSP)" data-desc="Pengawas Operasional Madya • Masa berlaku 2025 – 2030.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20POM.png" data-title="Sertifikat POM (BNSP)" data-desc="Pengawas Operasional Madya • Masa berlaku 2025 – 2030.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1833,7 +1846,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">2024 – 2029</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-title="Sertifikat Ahli Muda Geoteknik (BNSP)" data-desc="Kompetensi Ahli Muda Geoteknik • Masa berlaku 2024 – 2029.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-title="Sertifikat Ahli Muda Geoteknik (BNSP)" data-desc="Kompetensi Ahli Muda Geoteknik • Masa berlaku 2024 – 2029.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1844,7 +1857,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">24–25 April 2024</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-title="Sertifikat 2 Day Geotechnical Refreshment" data-desc="Himpunan ATTI • 24–25 April 2024.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-title="Sertifikat 2 Day Geotechnical Refreshment" data-desc="Himpunan ATTI • 24–25 April 2024.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1855,7 +1868,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">6 July 2024</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-title="Sertifikat Management Safety Rescue" data-desc="Pelatihan / Webinar • 6 July 2024.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-title="Sertifikat Management Safety Rescue" data-desc="Pelatihan / Webinar • 6 July 2024.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1866,7 +1879,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">29 Jan 2026</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-title="Sertifikat Konservasi Lahan Pascatambang" data-desc="Pelatihan / Webinar • 29 Jan 2026.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-title="Sertifikat Konservasi Lahan Pascatambang" data-desc="Pelatihan / Webinar • 29 Jan 2026.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1877,7 +1890,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">21–23 Mei 2024</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-title="Sertifikat Basic Mine Rescue / ERT" data-desc="Pelatihan Emergency Response Team • 21–23 Mei 2024.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-title="Sertifikat Basic Mine Rescue / ERT" data-desc="Pelatihan Emergency Response Team • 21–23 Mei 2024.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1888,7 +1901,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">2021 – 2025</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" data-title="Sertifikat POP (BNSP)" data-desc="Pengawas Operasional Pertama • 2021 – 2025.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/POP.png" data-title="Sertifikat POP (BNSP)" data-desc="Pengawas Operasional Pertama • 2021 – 2025.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1899,7 +1912,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">6–8 Okt 2023</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-title="Sertifikat Perencanaan Tambang dengan Surpac" data-desc="Pelatihan • 6–8 Okt 2023.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-title="Sertifikat Perencanaan Tambang dengan Surpac" data-desc="Pelatihan • 6–8 Okt 2023.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1910,7 +1923,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">16–17 July 2021</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-title="Sertifikat Pemetaan Menggunakan Drone" data-desc="Pelatihan • 16–17 July 2021.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-title="Sertifikat Pemetaan Menggunakan Drone" data-desc="Pelatihan • 16–17 July 2021.">Lihat Sertifikat</button>
           </div>
         </div>
 
@@ -1921,7 +1934,7 @@
           </div>
           <div class="cert-foot">
             <span class="cert-date">17 Nov 2019</span>
-            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" data-title="Sertifikat Sistem Manajemen K3 (SMK3)" data-desc="Pelatihan • 17 Nov 2019.">Lihat Sertifikat</button>
+            <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20SMK3.png" data-title="Sertifikat Sistem Manajemen K3 (SMK3)" data-desc="Pelatihan • 17 Nov 2019.">Lihat Sertifikat</button>
           </div>
         </div>
       </div>
@@ -1946,7 +1959,8 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
     <div class="lightbox-box">
       <div class="lightbox-media">
-        <img id="lightboxImg" src="" alt="" />
+        <div id="lightboxStatus" class="lightbox-status">Memuat dokumen...</div>
+        <img id="lightboxImg" src="" alt="" style="display:none;" />
       </div>
       <div class="lightbox-foot">
         <div>
@@ -1966,93 +1980,137 @@
   </footer>
 
   <script>
-    // Filter Keahlian
-    const buttons = document.querySelectorAll('.filter-btn');
-    const panels = document.querySelectorAll('[data-cat]');
+    (function () {
+      // Filter Keahlian (event delegation)
+      const filterBar = document.querySelector('.filter-bar');
+      const panels = document.querySelectorAll('[data-cat]');
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        panels.forEach((panel) => {
-          if (filter === 'all' || panel.dataset.cat === filter) {
-            panel.classList.remove('hidden');
-          } else {
-            panel.classList.add('hidden');
-          }
+      if (filterBar) {
+        filterBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          const filter = btn.dataset.filter;
+          filterBar.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          panels.forEach((panel) => {
+            panel.classList.toggle('hidden', filter !== 'all' && panel.dataset.cat !== filter);
+          });
         });
+      }
+
+      // Toggle Galeri per Pengalaman
+      function setGalleryState(btn, open) {
+        const targetId = btn.dataset.target;
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (!target) return;
+        btn.setAttribute('aria-expanded', String(open));
+        target.classList.toggle('open', open);
+        const arrow = btn.querySelector('.toggle-arrow');
+        if (arrow) arrow.textContent = open ? '−' : '+';
+      }
+
+      document.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('.btn-gallery-toggle');
+        if (toggleBtn) {
+          const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+          setGalleryState(toggleBtn, !isOpen);
+          return;
+        }
       });
-    });
 
-    // Toggle Galeri per Pengalaman
-    const galleryToggles = document.querySelectorAll('.btn-gallery-toggle');
-    const expandAllBtn = document.getElementById('expandAllGalleries');
+      const expandAllBtn = document.getElementById('expandAllGalleries');
+      if (expandAllBtn) {
+        expandAllBtn.addEventListener('click', () => {
+          const galleryToggles = Array.from(document.querySelectorAll('.btn-gallery-toggle'));
+          const allOpen = galleryToggles.length > 0 && galleryToggles.every((b) => b.getAttribute('aria-expanded') === 'true');
+          galleryToggles.forEach((btn) => setGalleryState(btn, !allOpen));
+          expandAllBtn.textContent = allOpen ? 'Buka Semua Galeri' : 'Tutup Semua Galeri';
+        });
+      }
 
-    function setGalleryState(btn, open) {
-      const target = document.getElementById(btn.dataset.target);
-      if (!target) return;
-      btn.setAttribute('aria-expanded', String(open));
-      target.classList.toggle('open', open);
-      const arrow = btn.querySelector('.toggle-arrow');
-      if (arrow) arrow.textContent = open ? '−' : '+';
-    }
+      // Lightbox Galeri, Ijazah & Sertifikat
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxStatus = document.getElementById('lightboxStatus');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDesc = document.getElementById('lightboxDesc');
+      const lightboxRawLink = document.getElementById('lightboxRawLink');
+      const lightboxClose = document.getElementById('lightboxClose');
 
-    galleryToggles.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const isOpen = btn.getAttribute('aria-expanded') === 'true';
-        setGalleryState(btn, !isOpen);
+      function toRawGitHubUrl(url) {
+        if (!url) return '';
+        return url.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      }
+
+      function openLightbox(src, title, desc, fallbackUrl) {
+        const rawSrc = toRawGitHubUrl(src);
+        lightboxTitle.textContent = title || 'Dokumen';
+        lightboxDesc.textContent = desc || '';
+        lightboxRawLink.href = fallbackUrl || rawSrc || '#';
+
+        lightboxImg.style.display = 'none';
+        lightboxStatus.style.display = 'block';
+        lightboxStatus.textContent = 'Memuat dokumen...';
+        lightbox.classList.add('open');
+
+        lightboxImg.onload = () => {
+          lightboxStatus.style.display = 'none';
+          lightboxImg.style.display = 'block';
+        };
+
+        lightboxImg.onerror = () => {
+          lightboxImg.style.display = 'none';
+          lightboxStatus.style.display = 'block';
+          lightboxStatus.innerHTML = 'Gambar belum bisa dimuat di pratinjau ini.<br/>Klik <strong>Buka Asli</strong> untuk melihat langsung di GitHub.';
+        };
+
+        lightboxImg.src = rawSrc;
+      }
+
+      document.addEventListener('click', (e) => {
+        const docEl = e.target.closest('.doc-trigger');
+        if (docEl) {
+          openLightbox(
+            docEl.dataset.src,
+            docEl.dataset.title,
+            docEl.dataset.desc,
+            docEl.dataset.blob || docEl.dataset.src
+          );
+          return;
+        }
+
+        const mediaCard = e.target.closest('.media-card');
+        if (mediaCard && (e.target.closest('.media-thumb') || e.target.closest('.media-btn'))) {
+          const thumb = mediaCard.querySelector('.media-thumb');
+          const descEl = mediaCard.querySelector('.media-desc');
+          openLightbox(
+            thumb ? thumb.dataset.src : '',
+            thumb ? thumb.dataset.title : 'Dokumentasi Proyek',
+            descEl ? descEl.textContent : '',
+            thumb ? thumb.dataset.src : ''
+          );
+        }
       });
-    });
 
-    expandAllBtn.addEventListener('click', () => {
-      const allOpen = Array.from(galleryToggles).every((b) => b.getAttribute('aria-expanded') === 'true');
-      galleryToggles.forEach((btn) => setGalleryState(btn, !allOpen));
-      expandAllBtn.textContent = allOpen ? 'Buka Semua Galeri' : 'Tutup Semua Galeri';
-    });
+      function closeModal() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
+        lightboxImg.style.display = 'none';
+      }
 
-    // Lightbox Galeri, Ijazah & Sertifikat
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxTitle = document.getElementById('lightboxTitle');
-    const lightboxDesc = document.getElementById('lightboxDesc');
-    const lightboxRawLink = document.getElementById('lightboxRawLink');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    function openLightbox(src, title, desc) {
-      lightboxImg.src = src;
-      lightboxImg.alt = title;
-      lightboxTitle.textContent = title;
-      lightboxDesc.textContent = desc;
-      lightboxRawLink.href = src;
-      lightbox.classList.add('open');
-    }
-
-    document.querySelectorAll('.media-card').forEach((card) => {
-      const thumb = card.querySelector('.media-thumb');
-      const btn = card.querySelector('.media-btn');
-      const descText = card.querySelector('.media-desc').textContent;
-
-      const openModal = () => openLightbox(thumb.dataset.src, thumb.dataset.title, descText);
-      thumb.addEventListener('click', openModal);
-      if (btn) btn.addEventListener('click', openModal);
-    });
-
-    document.querySelectorAll('.doc-trigger').forEach((el) => {
-      el.addEventListener('click', () => {
-        openLightbox(el.dataset.src, el.dataset.title, el.dataset.desc);
+      if (lightboxClose) lightboxClose.addEventListener('click', closeModal);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+          closeModal();
+        }
       });
-    });
-
-    const closeModal = () => {
-      lightbox.classList.remove('open');
-      lightboxImg.src = '';
-    };
-
-    lightboxClose.addEventListener('click', closeModal);
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('open
+    })();
+  </script>
+</body>
+</html>
