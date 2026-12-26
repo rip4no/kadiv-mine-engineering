@@ -141,7 +141,7 @@
     .hero-main {
       padding: 2.3rem;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .hero-main::after {
@@ -151,6 +151,7 @@
       left: 0;
       right: 0;
       height: 4px;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
       background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent));
     }
 
@@ -169,6 +170,17 @@
       background: linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent));
       flex-shrink: 0;
       box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 2;
+      cursor: zoom-in;
+      transform-origin: top left;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .avatar-wrap:hover {
+      transform: scale(1.9);
+      z-index: 30;
+      box-shadow: 0 20px 44px rgba(11, 57, 84, 0.25);
     }
 
     .avatar-wrap img {
@@ -962,7 +974,7 @@
     <section class="hero">
       <div class="hero-main">
         <div class="hero-header">
-          <div class="avatar-wrap">
+          <div class="avatar-wrap" title="Arahkan kursor untuk memperbesar foto">
             <img
               src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Gambar/Gemini_Generated_Image%20(1).png"
               alt="Foto Profil Ripano Gusman"
