@@ -266,14 +266,14 @@
     .info-list {
       list-style: none;
       display: grid;
-      gap: 0.75rem;
+      gap: 0.65rem;
       font-size: 0.9rem;
     }
 
     .info-list li {
       display: flex;
       flex-direction: column;
-      padding-bottom: 0.65rem;
+      padding-bottom: 0.55rem;
       border-bottom: 1px dashed var(--line);
     }
 
@@ -637,24 +637,23 @@
       gap: 0.4rem;
     }
 
-    .btn-doc-view, .btn-doc-ext {
+    .btn-doc-view {
       border: 1px solid rgba(8, 126, 139, 0.35);
       background: var(--brand-soft);
       color: var(--brand);
       font-family: inherit;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 0.34rem 0.68rem;
+      padding: 0.34rem 0.72rem;
       border-radius: 7px;
       cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
       transition: all 0.15s ease;
     }
 
-    .btn-doc-view:hover, .btn-doc-ext:hover {
+    .btn-doc-view:hover {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
@@ -808,6 +807,12 @@
     }
 
     /* Reference */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
     .ref-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -879,24 +884,6 @@
       gap: 1rem;
     }
 
-    .lightbox-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-shrink: 0;
-    }
-
-    .lightbox-link {
-      text-decoration: none;
-      border: 1px solid rgba(8, 126, 139, 0.35);
-      background: var(--brand-soft);
-      color: var(--brand);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 0.45rem 0.8rem;
-      border-radius: var(--radius-sm);
-    }
-
     .lightbox-close {
       border: 1px solid var(--line);
       background: var(--surface-soft);
@@ -904,9 +891,10 @@
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
-      padding: 0.45rem 0.9rem;
+      padding: 0.45rem 0.95rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     footer {
@@ -932,14 +920,14 @@
       .gallery-grid { grid-template-columns: 1fr; }
       .hero-header { flex-direction: column; align-items: flex-start; }
       .exp-brand-left { flex-direction: column; align-items: flex-start; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .ref-grid { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: 1fr; }
       .hero-main { padding: 1.5rem; }
       .nav-links { gap: 0.65rem; }
     }
 
     @media print {
-      .topbar, .cta-row, .filter-bar, .btn-print, .btn-expand-all, .btn-gallery-toggle, .media-btn, .btn-doc-view, .btn-doc-ext, .lightbox { display: none !important; }
+      .topbar, .cta-row, .filter-bar, .btn-print, .btn-expand-all, .btn-gallery-toggle, .media-btn, .btn-doc-view, .lightbox { display: none !important; }
       body { background: #fff; }
       .exp-gallery-panel { display: block !important; }
       .hero-main, .hero-side, .exp-card, .panel, .cert-card, .ref-card, .kpi, .sw-card, .media-card {
@@ -1001,6 +989,14 @@
         <div>
           <div class="side-label">Profil & Kontak</div>
           <ul class="info-list">
+            <li>
+              <span class="info-k">Umur</span>
+              <span class="info-v">[Isi umur]</span>
+            </li>
+            <li>
+              <span class="info-k">Status</span>
+              <span class="info-v">[Isi status]</span>
+            </li>
             <li>
               <span class="info-k">Domisili</span>
               <span class="info-v">Ulu Wolo, Kabupaten Kolaka</span>
@@ -1572,7 +1568,7 @@
     <section id="pendidikan" class="sec">
       <div class="sec-head">
         <h2 class="sec-title">Pendidikan</h2>
-        <span class="sec-sub">Pratinjau ijazah langsung tampil seperti kartu dokumen</span>
+        <span class="sec-sub">Klik Zoom atau gambar untuk memperbesar dokumen</span>
       </div>
       <div class="grid-2">
         <div class="panel">
@@ -1580,10 +1576,9 @@
           <div class="panel-sub">Sekolah Tinggi Teknologi Nasional Yogyakarta • 2011 – 2017</div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Ijazah%20S1%20Teknik%20Geologi.png" data-title="Ijazah S1 Teknik Geologi — STTNAS Yogyakarta" data-desc="Dokumen Ijazah Sarjana Teknik Geologi (2011 – 2017).">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Ijazah%20S1%20Teknik%20Geologi.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png" data-title="Ijazah S1 Teknik Geologi — STTNAS Yogyakarta" data-desc="Dokumen Ijazah Sarjana Teknik Geologi (2011 – 2017).">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png" alt="Ijazah S1 Teknik Geologi" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Ijazah%20S1%20Teknik%20Geologi.png" data-title="Ijazah S1 Teknik Geologi — STTNAS Yogyakarta" data-desc="Dokumen Ijazah Sarjana Teknik Geologi (2011 – 2017)." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png" alt="Ijazah S1 Teknik Geologi" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Ijazah%20S1%20Teknik%20Geologi.png" data-title="Ijazah S1 Teknik Geologi — STTNAS Yogyakarta" data-desc="Dokumen Ijazah Sarjana Teknik Geologi (2011 – 2017)." loading="lazy" />
           </div>
         </div>
 
@@ -1592,10 +1587,9 @@
           <div class="panel-sub">SMA Negeri 1 Lubuklinggau • 2008 – 2011</div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/ijazah%20SMA.jpg" data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau" data-desc="Dokumen Ijazah SMA Negeri 1 Lubuklinggau (2008 – 2011).">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/ijazah%20SMA.jpg" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg" data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau" data-desc="Dokumen Ijazah SMA Negeri 1 Lubuklinggau (2008 – 2011).">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg" alt="Ijazah SMA Negeri 1 Lubuklinggau" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/ijazah%20SMA.jpg" data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau" data-desc="Dokumen Ijazah SMA Negeri 1 Lubuklinggau (2008 – 2011)." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg" alt="Ijazah SMA Negeri 1 Lubuklinggau" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/ijazah%20SMA.jpg" data-title="Ijazah SMA — SMA Negeri 1 Lubuklinggau" data-desc="Dokumen Ijazah SMA Negeri 1 Lubuklinggau (2008 – 2011)." loading="lazy" />
           </div>
         </div>
       </div>
@@ -1794,7 +1788,7 @@
     <section id="sertifikasi" class="sec">
       <div class="sec-head">
         <h2 class="sec-title">Pelatihan & Sertifikasi</h2>
-        <span class="sec-sub">Pratinjau sertifikat tampil langsung seperti ijazah</span>
+        <span class="sec-sub">Klik Zoom atau gambar untuk memperbesar sertifikat</span>
       </div>
       <div class="cert-grid">
         <div class="cert-card">
@@ -1807,10 +1801,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20POM.png" data-title="Sertifikat POM (BNSP)" data-desc="Pengawas Operasional Madya • Masa berlaku 2025 – 2030.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20POM.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" data-title="Sertifikat POM (BNSP)" data-desc="Pengawas Operasional Madya • Masa berlaku 2025 – 2030.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" alt="Sertifikat POM" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20POM.png" data-title="Sertifikat POM (BNSP)" data-desc="Pengawas Operasional Madya • Masa berlaku 2025 – 2030." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" alt="Sertifikat POM" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20POM.png" data-title="Sertifikat POM (BNSP)" data-desc="Pengawas Operasional Madya • Masa berlaku 2025 – 2030." loading="lazy" />
           </div>
         </div>
 
@@ -1824,10 +1817,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-title="Sertifikat Ahli Muda Geoteknik (BNSP)" data-desc="Kompetensi Ahli Muda Geoteknik • Masa berlaku 2024 – 2029.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-title="Sertifikat Ahli Muda Geoteknik (BNSP)" data-desc="Kompetensi Ahli Muda Geoteknik • Masa berlaku 2024 – 2029.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" alt="Sertifikat Ahli Muda Geoteknik" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-title="Sertifikat Ahli Muda Geoteknik (BNSP)" data-desc="Kompetensi Ahli Muda Geoteknik • Masa berlaku 2024 – 2029." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" alt="Sertifikat Ahli Muda Geoteknik" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/sertifikat%20ahli%20muda%20geoteknik.png" data-title="Sertifikat Ahli Muda Geoteknik (BNSP)" data-desc="Kompetensi Ahli Muda Geoteknik • Masa berlaku 2024 – 2029." loading="lazy" />
           </div>
         </div>
 
@@ -1841,10 +1833,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-title="Sertifikat 2 Day Geotechnical Refreshment" data-desc="Himpunan ATTI • 24–25 April 2024.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-title="Sertifikat 2 Day Geotechnical Refreshment" data-desc="Himpunan ATTI • 24–25 April 2024.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" alt="2 Day Geotechnical" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-title="Sertifikat 2 Day Geotechnical Refreshment" data-desc="Himpunan ATTI • 24–25 April 2024." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" alt="2 Day Geotechnical" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%202%20day%20geotechnical%20refreshment.png" data-title="Sertifikat 2 Day Geotechnical Refreshment" data-desc="Himpunan ATTI • 24–25 April 2024." loading="lazy" />
           </div>
         </div>
 
@@ -1858,10 +1849,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-title="Sertifikat Management Safety Rescue" data-desc="Pelatihan / Webinar • 6 July 2024.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%20management%20safety%20rescue.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-title="Sertifikat Management Safety Rescue" data-desc="Pelatihan / Webinar • 6 July 2024.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" alt="Management Safety Rescue" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-title="Sertifikat Management Safety Rescue" data-desc="Pelatihan / Webinar • 6 July 2024." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" alt="Management Safety Rescue" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinar%20management%20safety%20rescue.png" data-title="Sertifikat Management Safety Rescue" data-desc="Pelatihan / Webinar • 6 July 2024." loading="lazy" />
           </div>
         </div>
 
@@ -1875,10 +1865,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-title="Sertifikat Konservasi Lahan Pascatambang" data-desc="Pelatihan / Webinar • 29 Jan 2026.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-title="Sertifikat Konservasi Lahan Pascatambang" data-desc="Pelatihan / Webinar • 29 Jan 2026.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" alt="Konservasi Lahan Pascatambang" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-title="Sertifikat Konservasi Lahan Pascatambang" data-desc="Pelatihan / Webinar • 29 Jan 2026." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" alt="Konservasi Lahan Pascatambang" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikatku/webinas%20konservasi%20lahan%20pasca%20tambang.png" data-title="Sertifikat Konservasi Lahan Pascatambang" data-desc="Pelatihan / Webinar • 29 Jan 2026." loading="lazy" />
           </div>
         </div>
 
@@ -1892,10 +1881,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-title="Sertifikat Basic Mine Rescue / ERT" data-desc="Pelatihan Emergency Response Team • 21–23 Mei 2024.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-title="Sertifikat Basic Mine Rescue / ERT" data-desc="Pelatihan Emergency Response Team • 21–23 Mei 2024.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" alt="Basic Mine Rescue ERT" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-title="Sertifikat Basic Mine Rescue / ERT" data-desc="Pelatihan Emergency Response Team • 21–23 Mei 2024." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" alt="Basic Mine Rescue ERT" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Pelatihan%20basic%20mine%20rescue%20ERT.png" data-title="Sertifikat Basic Mine Rescue / ERT" data-desc="Pelatihan Emergency Response Team • 21–23 Mei 2024." loading="lazy" />
           </div>
         </div>
 
@@ -1909,10 +1897,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/POP.png" data-title="Sertifikat POP (BNSP)" data-desc="Pengawas Operasional Pertama • 2021 – 2025.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/POP.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" data-title="Sertifikat POP (BNSP)" data-desc="Pengawas Operasional Pertama • 2021 – 2025.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" alt="Sertifikat POP" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/POP.png" data-title="Sertifikat POP (BNSP)" data-desc="Pengawas Operasional Pertama • 2021 – 2025." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" alt="Sertifikat POP" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/POP.png" data-title="Sertifikat POP (BNSP)" data-desc="Pengawas Operasional Pertama • 2021 – 2025." loading="lazy" />
           </div>
         </div>
 
@@ -1926,10 +1913,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-title="Sertifikat Perencanaan Tambang dengan Surpac" data-desc="Pelatihan • 6–8 Okt 2023.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-title="Sertifikat Perencanaan Tambang dengan Surpac" data-desc="Pelatihan • 6–8 Okt 2023.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" alt="Perencanaan Tambang Surpac" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-title="Sertifikat Perencanaan Tambang dengan Surpac" data-desc="Pelatihan • 6–8 Okt 2023." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" alt="Perencanaan Tambang Surpac" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20Pelatihan%20Perencanaan%20tambang%20dengan%20surfac.png" data-title="Sertifikat Perencanaan Tambang dengan Surpac" data-desc="Pelatihan • 6–8 Okt 2023." loading="lazy" />
           </div>
         </div>
 
@@ -1943,10 +1929,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-title="Sertifikat Pemetaan Menggunakan Drone" data-desc="Pelatihan • 16–17 July 2021.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-title="Sertifikat Pemetaan Menggunakan Drone" data-desc="Pelatihan • 16–17 July 2021.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" alt="Pemetaan Drone" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-title="Sertifikat Pemetaan Menggunakan Drone" data-desc="Pelatihan • 16–17 July 2021." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" alt="Pemetaan Drone" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20pemetaan%20menggunakan%20drone.png" data-title="Sertifikat Pemetaan Menggunakan Drone" data-desc="Pelatihan • 16–17 July 2021." loading="lazy" />
           </div>
         </div>
 
@@ -1960,10 +1945,9 @@
           </div>
           <div class="doc-inline-row">
             <div class="doc-actions">
-              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20SMK3.png" data-title="Sertifikat Sistem Manajemen K3 (SMK3)" data-desc="Pelatihan • 17 Nov 2019.">Zoom</button>
-              <a class="btn-doc-ext" href="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20SMK3.png" target="_blank" rel="noopener">Buka Asli</a>
+              <button class="btn-doc-view doc-trigger" type="button" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" data-title="Sertifikat Sistem Manajemen K3 (SMK3)" data-desc="Pelatihan • 17 Nov 2019.">Zoom</button>
             </div>
-            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" alt="Sertifikat SMK3" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" data-blob="https://github.com/rip4no/Github-RIpano1/blob/main/Sertifikat%20SMK3.png" data-title="Sertifikat Sistem Manajemen K3 (SMK3)" data-desc="Pelatihan • 17 Nov 2019." loading="lazy" />
+            <img class="doc-mini-thumb doc-trigger" src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" alt="Sertifikat SMK3" data-src="https://raw.githubusercontent.com/rip4no/Github-RIpano1/main/Sertifikat%20SMK3.png" data-title="Sertifikat Sistem Manajemen K3 (SMK3)" data-desc="Pelatihan • 17 Nov 2019." loading="lazy" />
           </div>
         </div>
       </div>
@@ -1973,13 +1957,24 @@
       <div class="sec-head">
         <h2 class="sec-title">Referensi</h2>
       </div>
-      <div class="ref-card">
-        <div>
-          <div class="ref-org">PT Waja Inti Lestari</div>
-          <div class="ref-name">Syarif Wabula</div>
-          <div class="ref-role">Kepala Teknik Tambang</div>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <div>
+            <div class="ref-org">PT Waja Inti Lestari</div>
+            <div class="ref-name">Syarif Wabula</div>
+            <div class="ref-role">Kepala Teknik Tambang</div>
+          </div>
+          <a class="btn-secondary" href="tel:082262516482">Hp. 0822-6251-6482</a>
         </div>
-        <a class="btn-secondary" href="tel:082262516482">Hp. 0822-6251-6482</a>
+
+        <div class="ref-card">
+          <div>
+            <div class="ref-org">PT Waja Inti Lestari</div>
+            <div class="ref-name">Agus Sularman</div>
+            <div class="ref-role">Referensi Perusahaan</div>
+          </div>
+          <a class="btn-secondary" href="tel:+6285757401286">Hp. +62 857-5740-1286</a>
+        </div>
       </div>
     </section>
   </main>
@@ -1996,10 +1991,7 @@
           <div id="lightboxTitle" class="media-title"></div>
           <div id="lightboxDesc" class="media-desc" style="margin-top:0.2rem;"></div>
         </div>
-        <div class="lightbox-actions">
-          <a id="lightboxRawLink" class="lightbox-link" href="#" target="_blank" rel="noopener">Buka Asli</a>
-          <button id="lightboxClose" class="lightbox-close" type="button">Tutup</button>
-        </div>
+        <button id="lightboxClose" class="lightbox-close" type="button">Tutup</button>
       </div>
     </div>
   </div>
@@ -2062,7 +2054,6 @@
       const lightboxStatus = document.getElementById('lightboxStatus');
       const lightboxTitle = document.getElementById('lightboxTitle');
       const lightboxDesc = document.getElementById('lightboxDesc');
-      const lightboxRawLink = document.getElementById('lightboxRawLink');
       const lightboxClose = document.getElementById('lightboxClose');
 
       function toRawGitHubUrl(url) {
@@ -2070,11 +2061,10 @@
         return url.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
       }
 
-      function openLightbox(src, title, desc, fallbackUrl) {
+      function openLightbox(src, title, desc) {
         const rawSrc = toRawGitHubUrl(src);
         lightboxTitle.textContent = title || 'Dokumen';
         lightboxDesc.textContent = desc || '';
-        lightboxRawLink.href = fallbackUrl || rawSrc || '#';
 
         lightboxImg.style.display = 'none';
         lightboxStatus.style.display = 'block';
@@ -2089,7 +2079,7 @@
         lightboxImg.onerror = () => {
           lightboxImg.style.display = 'none';
           lightboxStatus.style.display = 'block';
-          lightboxStatus.innerHTML = 'Gambar belum bisa dimuat di pratinjau ini.<br/>Klik <strong>Buka Asli</strong> untuk melihat langsung di GitHub.';
+          lightboxStatus.textContent = 'Gambar belum bisa dimuat di pratinjau ini.';
         };
 
         lightboxImg.src = rawSrc;
@@ -2098,12 +2088,7 @@
       document.addEventListener('click', (e) => {
         const docEl = e.target.closest('.doc-trigger');
         if (docEl) {
-          openLightbox(
-            docEl.dataset.src,
-            docEl.dataset.title,
-            docEl.dataset.desc,
-            docEl.dataset.blob || docEl.dataset.src
-          );
+          openLightbox(docEl.dataset.src, docEl.dataset.title, docEl.dataset.desc);
           return;
         }
 
@@ -2114,8 +2099,7 @@
           openLightbox(
             thumb ? thumb.dataset.src : '',
             thumb ? thumb.dataset.title : 'Dokumentasi Proyek',
-            descEl ? descEl.textContent : '',
-            thumb ? thumb.dataset.src : ''
+            descEl ? descEl.textContent : ''
           );
         }
       });
